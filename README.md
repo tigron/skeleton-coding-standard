@@ -12,3 +12,4 @@ but also to any other aspect of the skeleton project.
 * [JavaScript](/javascript/index.md)
 * [Database](/database/index.md)
 * [API](/api/index.md)
+* [AI-assisted development](/ai/index.md)
