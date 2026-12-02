@@ -146,6 +146,37 @@ Release notes answer: **"What changed, and how does it benefit me?"**
 
 Knowledge base articles answer: **"How do I use this, and how does it work with my other features and settings?"**
 
+## Where the deliverables live
+
+Every approved deliverable is saved **in the dated release folder**, visible
+next to the feature folders of its batch:
+
+```
+doc/spec/5-released/YYYY-MM-DD/
+├── release_notes.md                                 the approved customer-facing note
+├── release_notes.pdf                                its render, next to the md
+├── <feature-name>/                                  the swept feature folders
+│   └── ...                                          (user scope, test guide, technical/)
+├── <feature-name>_kb-article.md                     one per new or updated article
+└── <feature-name>_kb-article.pdf                    its render, next to the md
+```
+
+- The dated folder *is* the date — the batch-level note does not repeat it in
+  the filename. Feature-owned documents keep the `feature-lifecycle`
+  `<feature-name>_<document>.md` convention; an updated article keeps its
+  name — older versions live in git.
+- **The PDF belongs beside its markdown, never in a scratch location.**
+  Render with `doc/helper/spec-pdf.php` in `--customer` mode and let it
+  write beside the source with the same stem; never leave the generated PDF
+  under `util/`, `tmp/` or anywhere else — the dated release folder is the
+  one place both the `.md` and its `.pdf` are findable for the batch.
+- These are the **only** files a dated archive folder ever receives after the
+  freeze, and they arrive as a commit: appending is allowed, rewriting or
+  renaming anything in the folder is not.
+- Saving the `.md` here is what makes the batch auditable offline: the
+  knowledge base system holds the published copy, the release folder holds
+  the approved source every customer text was written from.
+
 ## Destination
 
 The knowledge base and release notes live in the **project's knowledge base
@@ -195,7 +226,10 @@ Ask the user to review the release notes and upload the final reviewed version
 as a `.md` file.
 
 Treat that uploaded file as the approved source for the release note text.
-Incorporate any requested revisions before continuing.
+Incorporate any requested revisions before continuing, and save the approved
+file as `release_notes.md` in
+`doc/spec/5-released/YYYY-MM-DD/` (see [Where the deliverables
+live](#where-the-deliverables-live)).
 
 ### 4. Approve and write the knowledge base articles
 
@@ -219,6 +253,9 @@ files.
 Use the reviewed uploads as the source of truth. Do not make substantive
 changes after approval without further review. Replacing agreed link
 placeholders with verified article URLs is part of the preparation process.
+Save each approved article as `<feature-name>_kb-article.md` in
+`doc/spec/5-released/YYYY-MM-DD/` (see [Where the deliverables
+live](#where-the-deliverables-live)).
 
 ### 6. Create drafts and resolve links
 

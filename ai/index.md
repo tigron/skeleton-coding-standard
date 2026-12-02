@@ -201,7 +201,10 @@ Three follow-ups belong to the release rather than to a feature:
   the release note and knowledge base articles, drafted in English,
   translated via the `translate` skill, and placed as drafts in the
   project's documentation system until someone explicitly says publish
-  (handled by the `release-documentation` skill).
+  (handled by the `release-documentation` skill). The approved deliverables —
+  and their PDF renders, written beside their markdown, never in a scratch
+  location like `util/` — are saved in `doc/spec/5-released/YYYY-MM-DD/`,
+  visible next to the feature folders of their batch.
 * **Flagged follow-ups become specs** — anything the note flags as
   outstanding (a duplicate migration, a schema question) becomes its own
   spec in `doc/spec/1-design/`, not a footnote that survives three releases.
