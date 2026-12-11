@@ -19,7 +19,7 @@ timeline of what it will do — and where it needs you.
 | # | Who | What |
 |---|-----|------|
 | 2 | Agent | Creates the stage folders: `doc/spec/0-concept/` … `4-implemented/` (with `4-implemented/hotfix/`) and `5-released/`, each committed with a `.gitkeep`. Dated `5-released/YYYY-MM-DD/` folders come with the release runs. |
-| 3 | Agent | Copies the 7 lifecycle skills into `.opencode/skills/` (lifecycle, concept, interface-design, verify, release-documentation, translate, humanizer). Skills that already exist in the project are never overwritten. |
+| 3 | Agent | Copies the standard's skills into `.opencode/skills/`, keeping the group folders: `lifecycle/` (feature-lifecycle, feature-concept, feature-verify), `design/` (interface-design, frontend-design, house-style, rebrand, ui-components, design-review) and `content/` (release-documentation, translate, humanizer). Skills that already exist in the project are never overwritten — and a skill the project already has flat (`.opencode/skills/<id>/`) is *moved* into its group, never left beside the grouped copy: two folders with one skill ID make one silently override the other. |
 | 4 | Agent | Copies the helpers into `doc/helper/` (spec-pdf, capture tooling, capture-user) and fills their project-configuration blocks. |
 | 4a | You | Say which typeface the project's PDFs must use (Nunito Sans is the platform default) and supply the brand mark `.png` and the font's `.ttf`/`.ufm` files for the PDF media store — renders fail silently without them. |
 

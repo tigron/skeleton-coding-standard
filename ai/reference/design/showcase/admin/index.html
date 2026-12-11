@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bookings — Stroom Ops</title>
+<meta name="description" content="Admin reference screen: booking list with filters, statuses and pagination.">
+<link rel="stylesheet" href="../../tabler/tabler.min.css">
+<link rel="stylesheet" href="../../tokens.css">
+<link rel="stylesheet" href="../../overrides.css">
+<link rel="stylesheet" href="../../fonts.css">
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+<div class="shell">
+
+  <aside class="sidebar">
+    <a class="wordmark" href="index.html">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M2 20a2.4 2.4 0 0 0 2 1a2.4 2.4 0 0 0 2 -1a2.4 2.4 0 0 1 2 -1a2.4 2.4 0 0 1 2 1a2.4 2.4 0 0 0 2 1a2.4 2.4 0 0 0 2 -1a2.4 2.4 0 0 1 2 -1a2.4 2.4 0 0 1 2 1a2.4 2.4 0 0 0 2 1a2.4 2.4 0 0 0 2 -1"/><path d="M4 18l-1 -5h18l-2 4"/><path d="M5 13v-6h8l4 6"/><path d="M7 7v-4h-1"/></svg>
+      Stroom Ops
+    </a>
+
+    <nav class="nav-group" aria-label="Main">
+      <p class="nav-group-label">Operations</p>
+      <a class="nav-link" href="index.html" aria-current="page">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M5 4h4a1 1 0 0 1 1 1v6a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1v-6a1 1 0 0 1 1 -1"/><path d="M5 16h4a1 1 0 0 1 1 1v2a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1v-2a1 1 0 0 1 1 -1"/><path d="M15 12h4a1 1 0 0 1 1 1v6a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1v-6a1 1 0 0 1 1 -1"/><path d="M15 4h4a1 1 0 0 1 1 1v2a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1v-2a1 1 0 0 1 1 -1"/></svg>
+        Bookings
+      </a>
+      <a class="nav-link" href="detail.html">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M4 7a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2v-12"/><path d="M16 3v4"/><path d="M8 3v4"/><path d="M4 11h16"/></svg>
+        Sailings
+      </a>
+      <a class="nav-link" href="index.html">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M2 20a2.4 2.4 0 0 0 2 1a2.4 2.4 0 0 0 2 -1a2.4 2.4 0 0 1 2 -1a2.4 2.4 0 0 1 2 1a2.4 2.4 0 0 0 2 1a2.4 2.4 0 0 0 2 -1a2.4 2.4 0 0 1 2 -1a2.4 2.4 0 0 1 2 1a2.4 2.4 0 0 0 2 1a2.4 2.4 0 0 0 2 -1"/><path d="M4 18l-1 -5h18l-2 4"/><path d="M5 13v-6h8l4 6"/><path d="M7 7v-4h-1"/></svg>
+        Vessels
+      </a>
+      <a class="nav-link" href="index.html">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M5 7a4 4 0 1 0 8 0a4 4 0 1 0 -8 0"/><path d="M3 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/><path d="M21 21v-2a4 4 0 0 0 -3 -3.85"/></svg>
+        Crew
+      </a>
+    </nav>
+
+    <nav class="nav-group" aria-label="Configuration">
+      <p class="nav-group-label">Configuration</p>
+      <a class="nav-link" href="settings.html">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M10.325 4.317c.426 -1.756 2.924 -1.756 3.35 0a1.724 1.724 0 0 0 2.573 1.066c1.543 -.94 3.31 .826 2.37 2.37a1.724 1.724 0 0 0 1.065 2.572c1.756 .426 1.756 2.924 0 3.35a1.724 1.724 0 0 0 -1.066 2.573c.94 1.543 -.826 3.31 -2.37 2.37a1.724 1.724 0 0 0 -2.572 1.065c-.426 1.756 -2.924 1.756 -3.35 0a1.724 1.724 0 0 0 -2.573 -1.066c-1.543 .94 -3.31 -.826 -2.37 -2.37a1.724 1.724 0 0 0 -1.065 -2.572c-1.756 -.426 -1.756 -2.924 0 -3.35a1.724 1.724 0 0 0 1.066 -2.573c-.94 -1.543 .826 -3.31 2.37 -2.37c1 .608 2.296 .07 2.572 -1.065"/><path d="M9 12a3 3 0 1 0 6 0a3 3 0 0 0 -6 0"/></svg>
+        Settings
+      </a>
+    </nav>
+
+    <div class="sidebar-foot">
+      <a class="nav-link" href="auth.html">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M14 8v-2a2 2 0 0 0 -2 -2h-7a2 2 0 0 0 -2 2v12a2 2 0 0 0 2 2h7a2 2 0 0 0 2 -2v-2"/><path d="M9 12h12l-3 -3"/><path d="M18 15l3 -3"/></svg>
+        Sign out — Sander (dispatcher)
+      </a>
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <div class="search">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M3 10a7 7 0 1 0 14 0a7 7 0 1 0 -14 0"/><path d="M21 21l-6 -6"/></svg>
+        <input class="form-control" type="search" id="q" name="q" placeholder="Reference, passenger or vessel" aria-label="Search bookings">
+      </div>
+      <div class="spacer"></div>
+      <a class="user-chip" href="settings.html"><span class="avatar" aria-hidden="true">SD</span> Sander · Dispatch</a>
+    </header>
+
+    <main class="content">
+      <div class="page-head">
+        <div>
+          <h1>Bookings</h1>
+          <p class="sub">Season 2026 · Zierikzee – Vlieland · updated 4 minutes ago</p>
+        </div>
+        <a class="btn btn-primary" href="detail.html">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M12 5l0 14"/><path d="M5 12l14 0"/></svg>
+          New walk-in booking
+        </a>
+      </div>
+
+      <form class="filters" action="#" method="get">
+        <div class="field">
+          <label for="f-date">Sailing date</label>
+          <input class="form-control" type="date" id="f-date" name="date" value="2026-07-18">
+        </div>
+        <div class="field">
+          <label for="f-route">Route</label>
+          <select class="form-select" id="f-route" name="route">
+            <option>All routes</option>
+            <option selected>Zierikzee – Vlieland</option>
+            <option>Vlieland – Zierikzee</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="f-status">Status</label>
+          <select class="form-select" id="f-status" name="status">
+            <option>All statuses</option>
+            <option>Paid</option>
+            <option>Awaiting payment</option>
+            <option>Refunded</option>
+          </select>
+        </div>
+        <button class="btn btn-ghost-secondary" type="reset">Clear</button>
+      </form>
+
+      <div class="table-card">
+        <table class="table table-hover align-middle">
+          <caption class="visually-hidden">Bookings for 18 July 2026, newest first</caption>
+          <thead>
+            <tr>
+              <th scope="col"><span class="visually-hidden">Select row</span></th>
+              <th scope="col">Reference</th>
+              <th scope="col">Passenger</th>
+              <th scope="col">Sailing</th>
+              <th scope="col">Manifest</th>
+              <th scope="col" class="num">Total</th>
+              <th scope="col">Status</th>
+              <th scope="col"><span class="visually-hidden">Open</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><input class="form-check-input" type="checkbox" id="r1" aria-label="Select booking STR-2418"></td>
+              <td><a href="detail.html">STR-2418</a></td>
+              <td>M. van Dijk</td>
+              <td>Sat 18 Jul · 09:15 · <em>De Stroom</em></td>
+              <td>2 adults, 1 child, 1 car, 2 bikes</td>
+              <td class="num">€ 41,30</td>
+              <td><span class="status paid">Paid</span></td>
+              <td><a href="detail.html" aria-label="Open booking STR-2418"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M9 6l6 6l-6 6"/></svg></a></td>
+            </tr>
+            <tr>
+              <td><input class="form-check-input" type="checkbox" id="r2" aria-label="Select booking STR-2417"></td>
+              <td><a href="detail.html">STR-2417</a></td>
+              <td>J. Bakker &amp; 3 others</td>
+              <td>Sat 18 Jul · 09:15 · <em>De Stroom</em></td>
+              <td>4 adults, 3 bikes</td>
+              <td class="num">€ 29,40</td>
+              <td><span class="status paid">Paid</span></td>
+              <td><a href="detail.html" aria-label="Open booking STR-2417"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M9 6l6 6l-6 6"/></svg></a></td>
+            </tr>
+            <tr>
+              <td><input class="form-check-input" type="checkbox" id="r3" aria-label="Select booking STR-2416"></td>
+              <td><a href="detail.html">STR-2416</a></td>
+              <td>Fahndrich GmbH</td>
+              <td>Sat 18 Jul · 07:30 · <em>Waddenlicht</em></td>
+              <td>1 truck (18 t), 1 driver</td>
+              <td class="num">€ 96,00</td>
+              <td><span class="status pending">Awaiting payment</span></td>
+              <td><a href="detail.html" aria-label="Open booking STR-2416"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M9 6l6 6l-6 6"/></svg></a></td>
+            </tr>
+            <tr>
+              <td><input class="form-check-input" type="checkbox" id="r4" aria-label="Select booking STR-2415"></td>
+              <td><a href="detail.html">STR-2415</a></td>
+              <td>A. de Boer</td>
+              <td>Fri 17 Jul · 16:45 · <em>De Stroom</em></td>
+              <td>1 adult, 1 bike</td>
+              <td class="num">€ 7,10</td>
+              <td><span class="status paid">Paid</span></td>
+              <td><a href="detail.html" aria-label="Open booking STR-2415"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M9 6l6 6l-6 6"/></svg></a></td>
+            </tr>
+            <tr>
+              <td><input class="form-check-input" type="checkbox" id="r5" aria-label="Select booking STR-2414"></td>
+              <td><a href="detail.html">STR-2414</a></td>
+              <td>Groene School Vlieland</td>
+              <td>Fri 17 Jul · 14:00 · <em>Waddenlicht</em></td>
+              <td>22 children, 3 supervisors</td>
+              <td class="num">€ 83,60</td>
+              <td><span class="status refunded">Refunded</span></td>
+              <td><a href="detail.html" aria-label="Open booking STR-2414"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M9 6l6 6l-6 6"/></svg></a></td>
+            </tr>
+            <tr>
+              <td><input class="form-check-input" type="checkbox" id="r6" aria-label="Select booking STR-2413"></td>
+              <td><a href="detail.html">STR-2413</a></td>
+              <td>P. Visser</td>
+              <td>Fri 17 Jul · 14:00 · <em>Waddenlicht</em></td>
+              <td>2 adults, 1 car</td>
+              <td class="num">€ 27,80</td>
+              <td><span class="status paid">Paid</span></td>
+              <td><a href="detail.html" aria-label="Open booking STR-2413"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M9 6l6 6l-6 6"/></svg></a></td>
+            </tr>
+            <tr>
+              <td><input class="form-check-input" type="checkbox" id="r7" aria-label="Select booking STR-2412"></td>
+              <td><a href="detail.html">STR-2412</a></td>
+              <td>K. Meijering</td>
+              <td>Fri 17 Jul · 10:30 · <em>De Stroom</em></td>
+              <td>1 adult, 1 bike</td>
+              <td class="num">€ 7,10</td>
+              <td><span class="status pending">Awaiting payment</span></td>
+              <td><a href="detail.html" aria-label="Open booking STR-2412"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M9 6l6 6l-6 6"/></svg></a></td>
+            </tr>
+            <tr>
+              <td><input class="form-check-input" type="checkbox" id="r8" aria-label="Select booking STR-2411"></td>
+              <td><a href="detail.html">STR-2411</a></td>
+              <td>Traiteur ’t Wad</td>
+              <td>Fri 17 Jul · 07:30 · <em>Waddenlicht</em></td>
+              <td>1 van (3.5 t), 2 crew</td>
+              <td class="num">€ 44,00</td>
+              <td><span class="status paid">Paid</span></td>
+              <td><a href="detail.html" aria-label="Open booking STR-2411"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M9 6l6 6l-6 6"/></svg></a></td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="table-foot">
+          <span>Showing 1–8 of 214 bookings</span>
+          <nav class="pager" aria-label="Pagination">
+            <button class="btn btn-sm btn-ghost-secondary" disabled aria-label="Previous page">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M15 6l-6 6l6 6"/></svg>
+            </button>
+            <button class="btn btn-sm btn-ghost-secondary" aria-label="Next page">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M9 6l6 6l-6 6"/></svg>
+            </button>
+          </nav>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+</body>
+</html>

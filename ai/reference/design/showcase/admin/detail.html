@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Booking STR-2418 — Stroom Ops</title>
+<meta name="description" content="Admin reference screen: booking detail with manifest, payment history and crew notes.">
+<link rel="stylesheet" href="../../tabler/tabler.min.css">
+<link rel="stylesheet" href="../../tokens.css">
+<link rel="stylesheet" href="../../overrides.css">
+<link rel="stylesheet" href="../../fonts.css">
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+<div class="shell">
+
+  <aside class="sidebar">
+    <a class="wordmark" href="index.html">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M2 20a2.4 2.4 0 0 0 2 1a2.4 2.4 0 0 0 2 -1a2.4 2.4 0 0 1 2 -1a2.4 2.4 0 0 1 2 1a2.4 2.4 0 0 0 2 1a2.4 2.4 0 0 0 2 -1a2.4 2.4 0 0 1 2 -1a2.4 2.4 0 0 1 2 1a2.4 2.4 0 0 0 2 1a2.4 2.4 0 0 0 2 -1"/><path d="M4 18l-1 -5h18l-2 4"/><path d="M5 13v-6h8l4 6"/><path d="M7 7v-4h-1"/></svg>
+      Stroom Ops
+    </a>
+    <nav class="nav-group" aria-label="Main">
+      <p class="nav-group-label">Operations</p>
+      <a class="nav-link" href="index.html" aria-current="page">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M5 4h4a1 1 0 0 1 1 1v6a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1v-6a1 1 0 0 1 1 -1"/><path d="M5 16h4a1 1 0 0 1 1 1v2a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1v-2a1 1 0 0 1 1 -1"/><path d="M15 12h4a1 1 0 0 1 1 1v6a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1v-6a1 1 0 0 1 1 -1"/><path d="M15 4h4a1 1 0 0 1 1 1v2a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1v-2a1 1 0 0 1 1 -1"/></svg>
+        Bookings
+      </a>
+      <a class="nav-link" href="detail.html">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M4 7a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2v-12"/><path d="M16 3v4"/><path d="M8 3v4"/><path d="M4 11h16"/></svg>
+        Sailings
+      </a>
+      <a class="nav-link" href="index.html">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M2 20a2.4 2.4 0 0 0 2 1a2.4 2.4 0 0 0 2 -1a2.4 2.4 0 0 1 2 -1a2.4 2.4 0 0 1 2 1a2.4 2.4 0 0 0 2 1a2.4 2.4 0 0 0 2 -1a2.4 2.4 0 0 1 2 -1a2.4 2.4 0 0 1 2 1a2.4 2.4 0 0 0 2 1a2.4 2.4 0 0 0 2 -1"/><path d="M4 18l-1 -5h18l-2 4"/><path d="M5 13v-6h8l4 6"/><path d="M7 7v-4h-1"/></svg>
+        Vessels
+      </a>
+      <a class="nav-link" href="index.html">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M5 7a4 4 0 1 0 8 0a4 4 0 1 0 -8 0"/><path d="M3 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/><path d="M21 21v-2a4 4 0 0 0 -3 -3.85"/></svg>
+        Crew
+      </a>
+    </nav>
+    <nav class="nav-group" aria-label="Configuration">
+      <p class="nav-group-label">Configuration</p>
+      <a class="nav-link" href="settings.html">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M10.325 4.317c.426 -1.756 2.924 -1.756 3.35 0a1.724 1.724 0 0 0 2.573 1.066c1.543 -.94 3.31 .826 2.37 2.37a1.724 1.724 0 0 0 1.065 2.572c1.756 .426 1.756 2.924 0 3.35a1.724 1.724 0 0 0 -1.066 2.573c.94 1.543 -.826 3.31 -2.37 2.37a1.724 1.724 0 0 0 -2.572 1.065c-.426 1.756 -2.924 1.756 -3.35 0a1.724 1.724 0 0 0 -2.573 -1.066c-1.543 .94 -3.31 -.826 -2.37 -2.37a1.724 1.724 0 0 0 -1.065 -2.572c-1.756 -.426 -1.756 -2.924 0 -3.35a1.724 1.724 0 0 0 1.066 -2.573c-.94 -1.543 .826 -3.31 2.37 -2.37c1 .608 2.296 .07 2.572 -1.065"/><path d="M9 12a3 3 0 1 0 6 0a3 3 0 0 0 -6 0"/></svg>
+        Settings
+      </a>
+    </nav>
+    <div class="sidebar-foot">
+      <a class="nav-link" href="auth.html">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M14 8v-2a2 2 0 0 0 -2 -2h-7a2 2 0 0 0 -2 2v12a2 2 0 0 0 2 2h7a2 2 0 0 0 2 -2v-2"/><path d="M9 12h12l-3 -3"/><path d="M18 15l3 -3"/></svg>
+        Sign out — Sander (dispatcher)
+      </a>
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <div class="search">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M3 10a7 7 0 1 0 14 0a7 7 0 1 0 -14 0"/><path d="M21 21l-6 -6"/></svg>
+        <input class="form-control" type="search" id="q" name="q" placeholder="Reference, passenger or vessel" aria-label="Search bookings">
+      </div>
+      <div class="spacer"></div>
+      <a class="user-chip" href="settings.html"><span class="avatar" aria-hidden="true">SD</span> Sander · Dispatch</a>
+    </header>
+
+    <main class="content">
+      <div class="page-head">
+        <div>
+          <p class="sub" style="margin-bottom:var(--s-1)"><a href="index.html" style="color:var(--ink-500)">Bookings</a> / STR-2418</p>
+          <h1>M. van Dijk</h1>
+          <p class="sub">Sat 18 Jul 2026 · 09:15 departure · Zierikzee – Vlieland · <em>De Stroom</em> · <span class="status paid">Paid</span></p>
+        </div>
+        <div style="display:flex;gap:var(--s-2)">
+          <a class="btn btn-outline-secondary" href="index.html">Back to list</a>
+          <a class="btn btn-primary" href="detail.html">Print boarding passes</a>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="stack">
+
+          <section class="card">
+            <div class="card-header"><h2 class="card-title" style="font-size:var(--t-lg);margin:0">Manifest</h2></div>
+            <table class="table align-middle">
+              <thead>
+                <tr>
+                  <th scope="col">Item</th>
+                  <th scope="col">Details</th>
+                  <th scope="col" class="num">Qty</th>
+                  <th scope="col" class="num">Price</th>
+                  <th scope="col" class="num">Total</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Adult fare</td>
+                  <td>Deck passage, incl. bike space</td>
+                  <td class="num">2</td>
+                  <td class="num">€ 4,90</td>
+                  <td class="num">€ 9,80</td>
+                </tr>
+                <tr>
+                  <td>Child fare (4–11)</td>
+                  <td>Deck passage</td>
+                  <td class="num">1</td>
+                  <td class="num">€ 2,50</td>
+                  <td class="num">€ 2,50</td>
+                </tr>
+                <tr>
+                  <td>Car up to 4.5 m</td>
+                  <td>Return not included</td>
+                  <td class="num">1</td>
+                  <td class="num">€ 18,00</td>
+                  <td class="num">€ 18,00</td>
+                </tr>
+                <tr>
+                  <td>Bicycle surcharge</td>
+                  <td>Rack position, deck 1</td>
+                  <td class="num">2</td>
+                  <td class="num">€ 5,50</td>
+                  <td class="num">€ 11,00</td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="table-foot">
+              <span>Boarding opens 08:45 at the Kade 9 terminal</span>
+              <strong style="color:var(--ink-900);font-family:var(--font-mono)">Total € 41,30</strong>
+            </div>
+          </section>
+
+          <section class="card card-body-pad">
+            <h2 style="font-size:var(--t-lg);margin:0 0 var(--s-4)">Crew notes</h2>
+            <div class="note">
+              Passenger flagged a loose trailer hitch — check before loading on deck 1.
+              Recorded by pilot R. Hoekstra at check-in.
+            </div>
+            <div style="margin-top:var(--s-4);display:flex;gap:var(--s-2)">
+              <input class="form-control" type="text" id="new-note" placeholder="Add a note for the crew of De Stroom" aria-label="New crew note" style="max-width:520px">
+              <button class="btn btn-outline-primary" type="button">Add note</button>
+            </div>
+          </section>
+
+          <section class="card danger-zone card-body-pad">
+            <h2 style="font-size:var(--t-lg);margin:0 0 var(--s-1)">Cancel this booking</h2>
+            <p class="sub" style="color:var(--ink-600);font-size:var(--t-sm);margin:0 0 var(--s-3)">
+              Cancelling refunds € 41,30 to the original card within 5 working days and
+              releases the vehicle slot. This cannot be undone from this screen.
+            </p>
+            <button class="btn btn-outline-danger" type="button">Cancel and refund</button>
+          </section>
+
+        </div>
+
+        <div class="stack">
+          <section class="card card-body-pad">
+            <h2 style="font-size:var(--t-lg);margin:0 0 var(--s-3)">Passenger</h2>
+            <dl class="kv">
+              <dt>Name</dt><dd>M. van Dijk</dd>
+              <dt>Email</dt><dd>m.vandijk@example.nl</dd>
+              <dt>Phone</dt><dd>+31 6 23 45 67 89</dd>
+              <dt>License plate</dt><dd style="font-family:var(--font-mono)">23-BV-KX</dd>
+              <dt>Booked</dt><dd>Mon 16 Jun, 20:14 · online</dd>
+            </dl>
+          </section>
+
+          <section class="card card-body-pad">
+            <h2 style="font-size:var(--t-lg);margin:0 0 var(--s-3)">Payment history</h2>
+            <ul class="timeline">
+              <li>
+                <p class="when">16 Jun 20:14</p>
+                <p class="what">Booking created online — € 41,30 reserved</p>
+              </li>
+              <li>
+                <p class="when">16 Jun 20:15</p>
+                <p class="what">IDEAL payment received — € 41,30 (reference STR-2418)</p>
+              </li>
+              <li>
+                <p class="when">17 Jun 09:02</p>
+                <p class="what">Confirmation email sent to m.vandijk@example.nl</p>
+              </li>
+            </ul>
+          </section>
+
+          <section class="card card-body-pad">
+            <h2 style="font-size:var(--t-lg);margin:0 0 var(--s-3)">Sailing conditions</h2>
+            <dl class="kv">
+              <dt>Weather</dt><dd>Wind 4 Bft NW — normal crossing</dd>
+              <dt>Occupancy</dt><dd>61 of 120 passengers, 14 of 18 cars</dd>
+              <dt>Status</dt><dd><span class="status paid">On time</span></dd>
+            </dl>
+          </section>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+</body>
+</html>

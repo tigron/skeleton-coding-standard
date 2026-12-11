@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pattern book — Stroom house style</title>
+<meta name="description" content="Every token, element and component the house style offers, on one page: the complete Tabler catalog restyled through the token layer, plus project components.">
+<link rel="stylesheet" href="../tabler/tabler.min.css">
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../overrides.css">
+<link rel="stylesheet" href="../fonts.css">
+<link rel="stylesheet" href="patterns.css">
+</head>
+<body>
+<!-- impeccable-disable nested-cards: pattern-book specimens display container
+     components (cards, modals, menus, dimmers); a sample necessarily sits
+     inside the specimen container. Not a product-UI pattern. Mirrored in
+     DESIGN.md waivers. -->
+<div class="wrap">
+
+  <header class="masthead">
+    <h1>
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M2 20a2.4 2.4 0 0 0 2 1a2.4 2.4 0 0 0 2 -1a2.4 2.4 0 0 1 2 -1a2.4 2.4 0 0 1 2 1a2.4 2.4 0 0 0 2 1a2.4 2.4 0 0 0 2 -1a2.4 2.4 0 0 1 2 -1a2.4 2.4 0 0 1 2 1a2.4 2.4 0 0 0 2 1a2.4 2.4 0 0 0 2 -1"/><path d="M4 18l-1 -5h18l-2 4"/><path d="M5 13v-6h8l4 6"/><path d="M7 7v-4h-1"/></svg>
+      Stroom — pattern book
+    </h1>
+    <p>The complete component catalog of the admin baseline: everything Tabler 1.8.2 (pinned) offers, rendered through the token layer, plus the project's own components. A component that is not on this page does not exist for the showcase (<code class="inline">house-style</code> skill §4). Interactive components are shown in their representative state; both themes render from the same file.</p>
+  </header>
+
+  <nav class="toc" aria-label="Sections">
+    <a href="#type">Type</a><a href="#color">Color</a><a href="#buttons">Buttons</a><a href="#links">Links</a><a href="#badges">Badges &amp; status</a><a href="#alerts">Alerts</a><a href="#banners">Banners</a><a href="#avatars">Avatars</a><a href="#cards">Cards</a><a href="#lists">Lists</a><a href="#tables">Tables</a><a href="#empty">Empty</a><a href="#feedback">Feedback</a><a href="#overlay">Overlays</a><a href="#navigation">Navigation</a><a href="#progress">Progress &amp; steps</a><a href="#timeline">Timeline</a><a href="#forms">Forms</a><a href="#icons">Icons</a><a href="#project">Project</a>
+  </nav>
+
+  <!-- ============ TYPE (reboot) ============ -->
+  <section id="type" class="cat">
+    <h2>Headings and text</h2>
+    <p class="section-note">Reboot rendering of bare elements on the token system. Identity font: Archivo; numerals: IBM Plex Mono. No system or web-font fallback may ever show (<code class="inline">frontend-design</code> §2).</p>
+    <div class="specimen">
+      <div class="row"><span class="label">h1 … h6</span><div class="sample stack-col"><h1>Heading 1</h1><h2>Heading 2</h2><h3>Heading 3</h3><h4>Heading 4</h4><h5>Heading 5</h5><h6>Heading 6</h6></div></div>
+      <div class="row"><span class="label">lead</span><div class="sample"><p class="lead">Ninety minutes of open water between the harbour and the dunes, six crossings a day through the season.</p></div></div>
+      <div class="row"><span class="label">paragraph</span><div class="sample"><p>At wind force 6 or higher the crossing is cancelled; booked passengers get an automatic refund, no need to call. The crew keeps the aft deck open in fair weather.</p></div></div>
+      <div class="row"><span class="label">blockquote</span><div class="sample"><blockquote>The 16:45 is the last sailing with vehicle space left.<footer>Pilot, radio log 17 July</footer></blockquote></div></div>
+      <div class="row"><span class="label">ul / ol</span><div class="sample"><ul><li>Cars, campers and bicycles</li><li>Coffee on the lounge deck</li><li>Return fares included</li></ul><ol><li>Arrive 30 minutes early.</li><li>Show the reference at the gate.</li><li>Follow the green signs onto deck 1.</li></ol></div></div>
+      <div class="row"><span class="label">inline</span><div class="sample"><p>Plain, <strong>strong</strong>, <em>emphasised</em>, <small>small</small>, <code class="inline">STR-2418</code>, <abbr title="Rijksdienst voor het Wegverkeer">RDW</abbr> and a <a href="#links">text link</a>.</p></div></div>
+      <div class="row"><span class="label">hr</span><div class="sample" style="display:block;width:100%"><hr></div></div>
+      <div class="row"><span class="label">scale (--t-*)</span><div class="sample"><p class="type-page">Bookings</p></div></div>
+      <div class="row"><span class="label">mono · figures</span><div class="sample"><p class="type-mono">STR-2418 · € 41,30 · 18-07-2026 09:15 · +31 6 23 45 67 89</p></div></div>
+    </div>
+  </section>
+
+  <!-- ============ COLOR ============ -->
+  <section id="color" class="cat">
+    <h2>Color</h2>
+    <p class="section-note">One green-grey ramp plus five semantic pairs, light and dark shipped together. Values exist only in <code class="inline">design/tokens.css</code>; a hex code outside that file is a review failure.</p>
+    <div class="swatches">
+      <div class="swatch"><div class="chip" style="background:var(--ink-900)"></div><div class="meta"><p class="n">--ink-900</p><p class="v">text</p></div></div>
+      <div class="swatch"><div class="chip" style="background:var(--ink-500)"></div><div class="meta"><p class="n">--ink-500</p><p class="v">secondary text (AA)</p></div></div>
+      <div class="swatch"><div class="chip" style="background:var(--ink-100)"></div><div class="meta"><p class="n">--ink-100</p><p class="v">hairline</p></div></div>
+      <div class="swatch"><div class="chip" style="background:var(--paper);border-bottom:var(--border)"></div><div class="meta"><p class="n">--paper</p><p class="v">app background</p></div></div>
+      <div class="swatch"><div class="chip" style="background:var(--surface);border-bottom:var(--border)"></div><div class="meta"><p class="n">--surface</p><p class="v">cards, inputs</p></div></div>
+      <div class="swatch"><div class="chip" style="background:var(--primary)"></div><div class="meta"><p class="n">--primary</p><p class="v">actions, links</p></div></div>
+      <div class="swatch"><div class="chip" style="background:var(--primary-soft)"></div><div class="meta"><p class="n">--primary-soft</p><p class="v">selected rows</p></div></div>
+      <div class="swatch"><div class="chip" style="background:var(--success)"></div><div class="meta"><p class="n">--success</p><p class="v">paid, on time</p></div></div>
+      <div class="swatch"><div class="chip" style="background:var(--warning)"></div><div class="meta"><p class="n">--warning</p><p class="v">awaiting</p></div></div>
+      <div class="swatch"><div class="chip" style="background:var(--danger)"></div><div class="meta"><p class="n">--danger</p><p class="v">destructive</p></div></div>
+    </div>
+  </section>
+
+  <!-- ============ BUTTONS ============ -->
+  <section id="buttons" class="cat">
+    <h2>Buttons</h2>
+    <p class="section-note">One primary action per screen; labels start with a verb and name the result. No arrows, no emoji. Ghost and outline hovers are owned by the override layer (Tabler's stock grey pair collapses in dark).</p>
+    <div class="specimen">
+      <div class="row"><span class="label">solid / secondary</span><div class="sample"><a class="btn btn-primary" href="#buttons">New walk-in booking</a><a class="btn btn-secondary" href="#buttons">Save draft</a></div></div>
+      <div class="row"><span class="label">outline</span><div class="sample"><a class="btn btn-outline-secondary" href="#buttons">Back to list</a><a class="btn btn-outline-primary" href="#buttons">Print manifest</a><a class="btn btn-outline-danger" href="#buttons">Cancel and refund</a></div></div>
+      <div class="row"><span class="label">ghost</span><div class="sample"><a class="btn btn-ghost-secondary" href="#buttons">Clear</a><a class="btn btn-ghost-danger" href="#buttons">Dismiss</a></div></div>
+      <div class="row"><span class="label">sizes</span><div class="sample"><a class="btn btn-primary btn-sm" href="#buttons">Small</a><a class="btn btn-primary" href="#buttons">Default</a><a class="btn btn-primary btn-lg" href="#buttons">Large</a></div></div>
+      <div class="row"><span class="label">icon button</span><div class="sample"><a class="btn btn-icon btn-ghost-secondary" href="#buttons" aria-label="Search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M3 10a7 7 0 1 0 14 0a7 7 0 1 0 -14 0"/><path d="M21 21l-6 -6"/></svg></a><a class="btn btn-icon btn-primary" href="#buttons" aria-label="Add"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M12 5l0 14"/><path d="M5 12l14 0"/></svg></a></div></div>
+      <div class="row"><span class="label">button with icon</span><div class="sample"><a class="btn btn-primary" href="#buttons"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M5 12l5 5l10 -10"/></svg> Approve manifest</a></div></div>
+      <div class="row"><span class="label">disabled</span><div class="sample"><button class="btn btn-primary" disabled>Save settings</button><button class="btn btn-outline-secondary" disabled>Compare</button></div></div>
+      <div class="row"><span class="label">loading</span><div class="sample"><button class="btn btn-primary btn-loading" type="button">Publishing timetable</button></div></div>
+      <div class="row"><span class="label">group</span><div class="sample"><div class="btn-group"><a class="btn" href="#buttons">List</a><a class="btn active" href="#buttons">Deck plan</a><a class="btn" href="#buttons">Manifest</a></div></div></div>
+      <div class="row"><span class="label">focus ring (--focus-ring)</span><div class="sample"><a class="btn btn-primary" href="#buttons" style="box-shadow:var(--focus-ring)">Keyboard focus</a></div></div>
+    </div>
+  </section>
+
+  <!-- ============ LINKS ============ -->
+  <section id="links" class="cat">
+    <h2>Links</h2>
+    <p class="section-note">Links carry --primary; hover never removes the underline from inline links.</p>
+    <div class="specimen">
+      <div class="row"><span class="label">inline</span><div class="sample"><p style="margin:0">Read the <a href="#links">crossing conditions for Saturday</a> before you load.</p></div></div>
+      <div class="row"><span class="label">muted</span><div class="sample"><a href="#links" style="color:var(--ink-500)">Secondary navigation link</a></div></div>
+    </div>
+  </section>
+
+  <!-- ============ BADGES & STATUS ============ -->
+  <section id="badges" class="cat">
+    <h2>Badges and status</h2>
+    <p class="section-note">Badges use the inline radius tier. Meaning is never carried by colour alone: every status shows its word. Business statuses (<code class="inline">.status.paid</code> …) are project components, below.</p>
+    <div class="specimen">
+      <div class="row"><span class="label">badge solid</span><div class="sample"><span class="badge bg-primary text-primary-fg">61 / 120</span><span class="badge bg-success text-success-fg">On time</span><span class="badge bg-warning text-warning-fg">Wind 5</span><span class="badge bg-danger text-danger-fg">Cancelled</span></div></div>
+      <div class="row"><span class="label">badge outline</span><div class="sample"><span class="badge border text-secondary">Draft</span><span class="badge badge-outline border-success text-success">Checked</span></div></div>
+      <div class="row"><span class="label">badge pill</span><div class="sample"><span class="badge badge-pill bg-primary-lt text-primary">Season 2026</span></div></div>
+      <div class="row"><span class="label">status dot</span><div class="sample"><span class="status text-success">De Stroom</span><span class="status text-danger">Waddenlicht</span><span class="status text-warning">In dock</span></div></div>
+      <div class="row"><span class="label">notification dot</span><div class="sample"><span class="badge bg-secondary-lt">Bookings <span class="badge bg-danger text-danger-fg rounded-circle ms-1">3</span></span></div></div>
+    </div>
+  </section>
+
+  <!-- ============ ALERTS ============ -->
+  <section id="alerts" class="cat">
+    <h2>Alerts</h2>
+    <p class="section-note">Alerts state what happened and what to do next, at the place concerned. Icons from the pinned set, never emoji.</p>
+    <div class="specimen">
+      <div class="row"><span class="label">alert info</span><div class="sample" style="display:block"><div class="alert alert-info" role="alert"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0"/><path d="M12 7v5l3 3"/></svg> Boarding for the 09:15 sailing opens at 08:45.</div></div></div>
+      <div class="row"><span class="label">alert success</span><div class="sample" style="display:block"><div class="alert alert-success" role="alert">Manifest published · all 61 passengers confirmed.</div></div></div>
+      <div class="row"><span class="label">alert warning</span><div class="sample" style="display:block"><div class="alert alert-warning" role="alert">Wind force 6 forecast after 15:00: the 16:45 and 18:45 crossings may be cancelled.</div></div></div>
+      <div class="row"><span class="label">alert danger</span><div class="sample" style="display:block"><div class="alert alert-danger" role="alert"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M12 9v4"/><path d="M10.363 3.591l-8.106 13.534a1.914 1.914 0 0 0 1.636 2.871h16.214a1.914 1.914 0 0 0 1.636 -2.87l-8.106 -13.536a1.914 1.914 0 0 0 -3.274 0"/><path d="M12 16h.01"/></svg> Deck camera offline: load the 11:00 manifest from the backup terminal.</div></div></div>
+      <div class="row"><span class="label">dismissible</span><div class="sample" style="display:block"><div class="alert alert-dismissible" role="alert"><button type="button" class="btn-close" aria-label="Close"></button> The season timetable was saved 4 minutes ago.</div></div></div>
+    </div>
+  </section>
+
+  <!-- ============ BANNERS ============ -->
+  <section id="banners" class="cat">
+    <h2>Banner</h2>
+    <p class="section-note">Full-width site notice (Tabler banner). One at a time, action optional.</p>
+    <div class="specimen">
+      <div class="row"><span class="label">banner</span><div class="sample" style="display:block;width:100%">
+        <div class="banner">
+          <div class="row align-items-center g-0 py-2">
+            <div class="col"><div class="container-fluid"><strong>Storm warning</strong> — sailings after 15:00 today are cancelled; refunds happen automatically.</div></div>
+            <div class="col-auto ms-auto"><div class="container-fluid"><a href="#banners" class="btn btn-sm">View affected bookings</a></div></div>
+          </div>
+        </div>
+      </div></div>
+    </div>
+  </section>
+
+  <!-- ============ AVATARS ============ -->
+  <section id="avatars" class="cat">
+    <h2>Avatars</h2>
+    <p class="section-note">Initials on the primary-soft tier; photos only when the data really holds photos.</p>
+    <div class="specimen">
+      <div class="row"><span class="label">sizes xxs–xl</span><div class="sample"><span class="avatar avatar-xxs">MV</span><span class="avatar avatar-xs">MV</span><span class="avatar avatar-sm">MV</span><span class="avatar">MV</span><span class="avatar avatar-lg">MV</span><span class="avatar avatar-xl">MV</span></div></div>
+      <div class="row"><span class="label">square / rounded</span><div class="sample"><span class="avatar avatar-square">RH</span><span class="avatar avatar-rounded">RH</span></div></div>
+      <div class="row"><span class="label">list · stacked</span><div class="sample"><span class="avatar-list avatar-list-stacked"><span class="avatar">SD</span><span class="avatar">RH</span><span class="avatar">KB</span><span class="avatar avatar-badge bg-secondary text-secondary-fg" data-bs-toggle="tooltip" title="+3 more">+3</span></span></div></div>
+      <div class="row"><span class="label">upload</span><div class="sample"><span class="avatar avatar-upload"><span class="avatar-upload-text">+</span></span></div></div>
+    </div>
+  </section>
+
+  <!-- ============ CARDS ============ -->
+  <section id="cards" class="cat">
+    <h2>Cards</h2>
+    <p class="section-note">Card carries the quiet shadow tier and hairline; headers and footers get no fill. Stacked cards for grouped content, never a stat-card grid.</p>
+    <div class="specimen">
+      <div class="row"><span class="label">card</span><div class="sample" style="display:block">
+        <div class="card" style="max-width:420px">
+          <div class="card-body">
+            <div class="d-flex align-items-center">
+              <span class="avatar me-3">DH</span>
+              <div><div class="font-weight-medium">De Stroom · deck check</div><div class="text-secondary">Rack positions 1–6 secured for 09:15</div></div>
+            </div>
+          </div>
+          <div class="card-footer"><div class="d-flex"><div class="text-secondary">Pilot R. Hoekstra</div><div class="ms-auto"><a href="#cards" class="btn btn-sm btn-primary">Confirm</a></div></div></div>
+        </div>
+      </div></div>
+      <div class="row"><span class="label">card-group (stacked)</span><div class="sample" style="display:block">
+        <div class="card card-stack" style="max-width:420px">
+          <div class="card-body py-3"><strong>Occupancy</strong><div class="text-secondary">61 of 120 passengers · 14 of 18 cars</div></div>
+        </div>
+        <div class="card card-stack" style="max-width:420px">
+          <div class="card-body py-3"><strong>Cargo</strong><div class="text-secondary">1 truck 18 t · 2 vans</div></div>
+        </div>
+      </div></div>
+    </div>
+  </section>
+
+  <!-- ============ LISTS ============ -->
+  <section id="lists" class="cat">
+    <h2>Lists</h2>
+    <p class="section-note">List-group with icons or avatars for entity rows; bordered variant inside cards.</p>
+    <div class="specimen">
+      <div class="row"><span class="label">list-group</span><div class="sample" style="display:block;max-width:480px">
+        <ul class="list-group list-group-flush">
+          <li class="list-group-item d-flex align-items-center"><span class="avatar avatar-sm me-3">SD</span><div class="flex-fill">Sander · dispatch</div><span class="status text-success">online</span></li>
+          <li class="list-group-item d-flex align-items-center"><span class="avatar avatar-sm me-3">RH</span><div class="flex-fill">R. Hoekstra · pilot</div><span class="text-secondary">aboard 09:15</span></li>
+          <li class="list-group-item text-secondary">Crew meeting moved to 16:00</li>
+        </ul>
+      </div></div>
+      <div class="row"><span class="label">list with icons</span><div class="sample" style="display:block;max-width:480px">
+        <ul class="list-group">
+          <li class="list-group-item d-flex align-items-center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="me-2 text-secondary"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0"/><path d="M12 7v5l3 3"/></svg>Today: first departure 07:30</li>
+          <li class="list-group-item d-flex align-items-center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="me-2 text-secondary"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M3 8a3 3 0 0 1 3 -3h12a3 3 0 0 1 3 3v8a3 3 0 0 1 -3 3h-12a3 3 0 0 1 -3 -3l0 -8"/><path d="M3 10l18 0"/></svg>Terminal closes 23:00</li>
+        </ul>
+      </div></div>
+    </div>
+  </section>
+
+  <!-- ============ TABLES ============ -->
+  <section id="tables" class="cat">
+    <h2>Tables</h2>
+    <p class="section-note">Dense rows, one hairline per row, tabular numerals right-aligned in mono. Row states colour + word, never colour alone. Sort headers carry a caret, hover uses the ink-50 tier.</p>
+    <div class="specimen">
+      <div class="row"><span class="label">table (dense)</span><div class="sample" style="display:block">
+        <div class="table-responsive">
+          <table class="table table-vcenter card-table">
+            <thead><tr><th scope="col"><span class="form-check"><input class="form-check-input" type="checkbox" aria-label="Select all"></span></th><th scope="col" class="table-sort">Reference</th><th scope="col">Passenger</th><th scope="col">Sailing</th><th scope="col" style="text-align:right">Total</th><th scope="col">Status</th></tr></thead>
+            <tbody>
+              <tr><td><input class="form-check-input" type="checkbox" aria-label="Select STR-2418"></td><td><a href="#tables">STR-2418</a></td><td>M. van Dijk</td><td>Sat 18 Jul · 09:15</td><td style="text-align:right;font-family:var(--font-mono)">€ 41,30</td><td><span class="status text-success">Paid</span></td></tr>
+              <tr><td><input class="form-check-input" type="checkbox" aria-label="Select STR-2416"></td><td><a href="#tables">STR-2416</a></td><td>Fahndrich GmbH</td><td>Sat 18 Jul · 07:30</td><td style="text-align:right;font-family:var(--font-mono)">€ 96,00</td><td><span class="status text-warning">Awaiting payment</span></td></tr>
+              <tr class="table-active"><td></td><td><a href="#tables">STR-2414</a></td><td>Groene School Vlieland</td><td>Fri 17 Jul · 14:00</td><td style="text-align:right;font-family:var(--font-mono)">€ 83,60</td><td><span class="status">Refunded</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div></div>
+      <div class="row"><span class="label">striped · bordered · small</span><div class="sample" style="display:block">
+        <table class="table table-sm table-bordered"><thead><tr><th>Fare</th><th>Return</th></tr></thead><tbody><tr><td>Adult</td><td style="font-family:var(--font-mono)">€ 4,90</td></tr><tr><td>Cyclist</td><td style="font-family:var(--font-mono)">€ 7,10</td></tr></tbody></table>
+      </div></div>
+      <div class="row"><span class="label">loading placeholder</span><div class="sample" style="display:block">
+        <table class="table"><tbody><tr><td><span class="placeholder col-6"></span></td><td><span class="placeholder col-4"></span></td></tr></tbody></table>
+      </div></div>
+    </div>
+  </section>
+
+  <!-- ============ EMPTY ============ -->
+  <section id="empty" class="cat">
+    <h2>Empty state</h2>
+    <p class="section-note">Explains what belongs here and offers the action to add it.</p>
+    <div class="specimen">
+      <div class="row"><span class="label">empty</span><div class="sample" style="display:block">
+        <div class="empty">
+          <div class="empty-icon"><svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M2 20a2.4 2.4 0 0 0 2 1a2.4 2.4 0 0 0 2 -1a2.4 2.4 0 0 1 2 -1a2.4 2.4 0 0 1 2 1a2.4 2.4 0 0 0 2 1a2.4 2.4 0 0 0 2 -1a2.4 2.4 0 0 1 2 -1a2.4 2.4 0 0 1 2 1a2.4 2.4 0 0 0 2 1a2.4 2.4 0 0 0 2 -1"/><path d="M4 18l-1 -5h18l-2 4"/><path d="M5 13v-6h8l4 6"/><path d="M7 7v-4h-1"/></svg></div>
+          <p class="empty-header">No bookings for this sailing yet</p>
+          <p class="empty-subtitle text-secondary">Once customers book the 07:30 crossing they appear here, newest first.</p>
+          <div class="empty-action"><a href="#forms" class="btn btn-primary">Add a walk-in booking</a></div>
+        </div>
+      </div></div>
+    </div>
+  </section>
+
+  <!-- ============ FEEDBACK ============ -->
+  <section id="feedback" class="cat">
+    <h2>Feedback and loading</h2>
+    <p class="section-note">Motion responds to user action only; reduced-motion honoured globally.</p>
+    <div class="specimen">
+      <div class="row"><span class="label">loader</span><div class="sample"><span class="loader" aria-label="Loading"></span><span class="spinner-border" aria-label="Loading"></span><span class="spinner-border spinner-border-sm" aria-label="Loading"></span><span class="spinner-grow" aria-label="Loading"></span></div></div>
+      <div class="row"><span class="label">placeholder</span><div class="sample" style="display:block"><p class="placeholder-glow" style="margin:0"><span class="placeholder col-7"></span> <span class="placeholder col-4"></span></p></div></div>
+      <div class="row"><span class="label">dimmer (active)</span><div class="sample" style="display:block">
+        <div class="dimmer active">
+          <div class="dimmer-content"><p style="margin:0" class="text-secondary">Manifest 09:15 · 61 passengers · 14 cars · the table stays readable while saving.</p></div>
+          <span class="loader"></span>
+        </div>
+      </div></div>
+      <div class="row"><span class="label">toast</span><div class="sample" style="display:block">
+        <div class="toast show" role="status"><div class="toast-body d-flex align-items-center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="me-2 text-success"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0"/><path d="M9 12l2 2l4 -4"/></svg>Payment of € 41,30 received · STR-2418<button type="button" class="btn-close ms-2" aria-label="Close"></button></div></div>
+      </div></div>
+      <div class="row"><span class="label">tooltip (static)</span><div class="sample"><div class="position-relative" style="min-height:54px"><div class="tooltip d-block position-static" style="display:inline-block;opacity:1;position:static"><div class="tooltip-arrow"></div><div class="tooltip-inner">Boarding opens 30 minutes before departure</div></div></div></div></div>
+      <div class="row"><span class="label">popover (static)</span><div class="sample"><div class="popover position-static" style="display:inline-block;opacity:1;background:var(--surface);color:var(--ink-800);border:var(--border);border-radius:var(--r-overlay);box-shadow:var(--sh-pop)"><h3 class="popover-header" style="background:var(--surface);color:var(--ink-900)">Deck camera</h3><div class="popover-body">Offline since 06:02; the backup terminal holds the 11:00 manifest.</div></div></div></div>
+    </div>
+  </section>
+
+  <!-- ============ OVERLAYS ============ -->
+  <section id="overlay" class="cat">
+    <h2>Overlays</h2>
+    <p class="section-note">Dropdown, modal and offcanvas in their open state; radii and shadow from the overlay tier (<code class="inline">--r-overlay</code>, <code class="inline">--sh-pop</code>).</p>
+    <div class="specimen">
+      <div class="row"><span class="label">dropdown</span><div class="sample" style="display:block">
+        <div class="dropdown-menu" style="position:static;display:block;max-width:260px">
+          <a class="dropdown-item" href="#overlay">Print boarding passes</a>
+          <a class="dropdown-item active" href="#overlay">Copy manifest</a>
+          <div class="dropdown-divider"></div>
+          <p class="dropdown-header">Vehicle lane</p>
+          <a class="dropdown-item text-danger" href="#overlay">Cancel sailing</a>
+        </div>
+      </div></div>
+      <div class="row"><span class="label">modal</span><div class="sample" style="display:block">
+        <div class="modal d-block" tabindex="-1" style="position:static;background:none">
+          <div class="modal-dialog">
+            <div class="modal-content">
+              <div class="modal-header"><h3 class="modal-title">Cancel STR-2418</h3><button type="button" class="btn-close" aria-label="Close"></button></div>
+              <div class="modal-body"><p>Refunds € 41,30 to the original card within 5 working days and releases the vehicle slot. This cannot be undone from this screen.</p></div>
+              <div class="modal-footer"><button type="button" class="btn btn-ghost-secondary">Keep booking</button><button type="button" class="btn btn-primary">Cancel and refund</button></div>
+            </div>
+          </div>
+        </div>
+      </div></div>
+      <div class="row"><span class="label">offcanvas</span><div class="sample" style="display:block">
+        <div class="offcanvas offcanvas-end position-static" style="width:280px;border:var(--border);border-radius:var(--r-overlay);box-shadow:var(--sh-pop)">
+          <div class="offcanvas-header"><h3 class="offcanvas-title">Passenger STR-2418</h3><button type="button" class="btn-close" aria-label="Close"></button></div>
+          <div class="offcanvas-body"><p class="text-secondary" style="font-size:var(--t-sm)">M. van Dijk · 2 adults, 1 child, 1 car, 2 bikes · paid in full.</p></div>
+        </div>
+      </div></div>
+    </div>
+  </section>
+
+  <!-- ============ NAVIGATION ============ -->
+  <section id="navigation" class="cat">
+    <h2>Navigation</h2>
+    <p class="section-note">Pagination, tabs and subnav; the active state carries the word weight, never a colour accent alone.</p>
+    <div class="specimen">
+      <div class="row"><span class="label">pagination</span><div class="sample"><ul class="pagination"><li class="page-item disabled"><a class="page-link" href="#navigation" aria-label="Previous">‹</a></li><li class="page-item active"><a class="page-link" href="#navigation">1</a></li><li class="page-item"><a class="page-link" href="#navigation">2</a></li><li class="page-item"><a class="page-link" href="#navigation" aria-label="Next">›</a></li></ul></div></div>
+      <div class="row"><span class="label">tabs</span><div class="sample" style="display:block">
+        <ul class="nav-tabs"><li class="nav-item"><a class="nav-link active" href="#navigation">Bookings</a></li><li class="nav-item"><a class="nav-link" href="#navigation">Manifest</a></li><li class="nav-item"><a class="nav-link disabled" href="#navigation">Cargo (locked)</a></li></ul>
+        <div class="tab-content pt-2"><p class="text-secondary" style="margin:0;font-size:var(--t-sm)">Active panel: eight bookings for 18 July.</p></div>
+      </div></div>
+      <div class="row"><span class="label">subnav</span><div class="sample" style="display:block"><ul class="subnav"><li class="subnav-item"><a class="subnav-link active" href="#navigation">Today</a></li><li class="subnav-item"><a class="subnav-link" href="#navigation">Tomorrow</a></li></ul></div></div>
+      <div class="row"><span class="label">accordion (open)</span><div class="sample" style="display:block;max-width:480px">
+        <div class="accordion"><div class="accordion-item"><h2 class="accordion-header"><button class="accordion-button" type="button">Season 2026 timetable</button></h2><div class="accordion-body">Six sailings each way on Saturdays; four midweek.</div></div></div>
+      </div></div>
+    </div>
+  </section>
+
+  <!-- ============ PROGRESS & STEPS ============ -->
+  <section id="progress" class="cat">
+    <h2>Progress and steps</h2>
+    <p class="section-note">Progress bars are flat on the ink-100 track; the indeterminate variant only for waits under two seconds.</p>
+    <div class="specimen">
+      <div class="row"><span class="label">progress</span><div class="sample" style="display:block;width:100%;max-width:420px"><div class="progress progress-sm"><div class="progress-bar bg-primary" style="width:61%"></div></div></div></div>
+      <div class="row"><span class="label">indeterminate</span><div class="sample" style="display:block;width:100%;max-width:420px"><div class="progress progress-sm"><div class="progress-bar progress-bar-indeterminate"></div></div></div></div>
+      <div class="row"><span class="label">stacked</span><div class="sample" style="display:block;width:100%;max-width:420px"><div class="progress"><div class="progress-bar bg-success" style="width:47%"></div><div class="progress-bar bg-warning" style="width:14%"></div></div><p class="help">47 occupied · 14 reserved · rest free</p></div></div>
+      <div class="row"><span class="label">progress with value</span><div class="sample" style="display:block;width:100%;max-width:420px"><div class="progressbg"><div class="progressbg-text">Deck occupancy</div><div class="progressbg-value">61 / 120</div><div class="progressbg-progress progress progress-sm"><div class="progress-bar bg-primary" style="width:51%"></div></div></div></div></div>
+      <div class="row"><span class="label">steps</span><div class="sample" style="display:block;width:100%"><div class="steps steps-sm"><div class="step"><span class="step-number">1</span><span class="step-title">Booking</span></div><div class="step active"><span class="step-number">2</span><span class="step-title">Payment</span></div><div class="step"><span class="step-number">3</span><span class="step-title">Boarding pass</span></div></div></div></div>
+      <div class="row"><span class="label">progress steps</span><div class="sample" style="display:block;width:100%"><div class="progress-steps"><div class="progress-steps-item active"></div><div class="progress-steps-item"></div><div class="progress-steps-item"></div><div class="progress-steps-item"></div></div></div></div>
+    </div>
+  </section>
+
+  <!-- ============ TIMELINE ============ -->
+  <section id="timeline" class="cat">
+    <h2>Timeline</h2>
+    <p class="section-note">Event history with time-stamped entries; the project variant (mono timestamps, hairline rail) below in Project components.</p>
+    <div class="specimen">
+      <div class="row"><span class="label">timeline</span><div class="sample" style="display:block;width:100%;max-width:520px">
+        <div class="timeline">
+          <div class="timeline-event"><div class="timeline-event-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M5 12l5 5l10 -10"/></svg></div><div class="timeline-event-card"><span class="text-secondary">16 Jun 20:15</span> IDEAL payment received, € 41,30</div></div>
+          <div class="timeline-event"><div class="timeline-event-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0"/><path d="M12 7v5l3 3"/></svg></div><div class="timeline-event-card"><span class="text-secondary">16 Jun 20:14</span> Booking created online</div></div>
+        </div>
+      </div></div>
+    </div>
+  </section>
+
+  <!-- ============ FORMS ============ -->
+  <section id="forms" class="cat">
+    <h2>Form elements</h2>
+    <p class="section-note">Every input has a label above it; help text states what happens when the option is off. Hit targets ≥ 36px; placeholder clears AA in both themes.</p>
+    <div class="specimen">
+      <div class="row"><span class="label">input field</span><div class="sample stack-col" style="max-width:420px">
+        <div><label class="form-label" for="p-email">Work email</label><input class="form-control" type="email" id="p-email" placeholder="name@stroom.example"></div>
+        <div><label class="form-label" for="p-sm">Small <span class="form-label-description">optional</span></label><input class="form-control form-control-sm" type="text" id="p-sm" placeholder="Compact density"></div>
+        <div><label class="form-label" for="p-plain">Read-only</label><input class="form-control-plaintext" type="text" id="p-plain" value="Veerbedrijf Stroom · KVK 12345678" readonly></div>
+      </div></div>
+      <div class="row"><span class="label">validation</span><div class="sample stack-col" style="max-width:420px">
+        <div><label class="form-label" for="p-error">Reference</label><input class="form-control is-invalid" type="text" id="p-error" value="STR-241"><div class="invalid-feedback">References look like STR-2418: four digits after the dash.</div></div>
+        <div><label class="form-label" for="p-ok">Passenger name</label><input class="form-control is-valid" type="text" id="p-ok" value="M. van Dijk"></div>
+      </div></div>
+      <div class="row"><span class="label">floating label</span><div class="sample stack-col" style="max-width:420px">
+        <div class="form-floating"><input class="form-control" id="p-float" placeholder="Note"><label for="p-float">Crew note</label></div>
+      </div></div>
+      <div class="row"><span class="label">textarea</span><div class="sample stack-col" style="max-width:420px">
+        <div><label class="form-label" for="p-area">Manifest remarks</label><textarea class="form-control" id="p-area" rows="2" placeholder="One remark per booking"></textarea></div>
+      </div></div>
+      <div class="row"><span class="label">input group</span><div class="sample stack-col" style="max-width:420px">
+        <div class="input-group"><span class="input-group-text">€</span><input class="form-control" type="number" aria-label="Amount" value="41.30"><button class="btn btn-primary" type="button">Register payment</button></div>
+        <div class="input-group"><span class="input-group-text"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M3 10a7 7 0 1 0 14 0a7 7 0 1 0 -14 0"/><path d="M21 21l-6 -6"/></svg></span><input class="form-control" type="search" aria-label="Search bookings" placeholder="Reference, passenger or vessel"></div>
+      </div></div>
+      <div class="row"><span class="label">select</span><div class="sample stack-col" style="max-width:420px">
+        <div><label class="form-label" for="p-select">Closing time before departure</label><select class="form-select" id="p-select"><option>30 minutes</option><option selected>60 minutes</option><option>90 minutes</option></select></div>
+        <div><label class="form-label" for="p-multi">Vessels in service</label><select class="form-select" id="p-multi" multiple size="2"><option selected>De Stroom</option><option selected>Waddenlicht</option></select></div>
+      </div></div>
+      <div class="row"><span class="label">selectgroup</span><div class="sample">
+        <div class="form-selectgroup form-selectgroup-pills"><label class="form-selectgroup-item"><input type="radio" name="density" class="form-selectgroup-input" checked><span class="form-selectgroup-label">Dense</span></label><label class="form-selectgroup-item"><input type="radio" name="density" class="form-selectgroup-input"><span class="form-selectgroup-label">Comfortable</span></label></div>
+      </div></div>
+      <div class="row"><span class="label">checkbox</span><div class="sample">
+        <div class="form-check"><input class="form-check-input" type="checkbox" id="p-cb1" checked><label class="form-check-label" for="p-cb1">Include bicycle space</label><div class="form-check-description">Rack position on deck 1; € 5,50 per bicycle.</div></div>
+      </div></div>
+      <div class="row"><span class="label">toggle (switch)</span><div class="sample">
+        <div class="form-check form-switch"><input class="form-check-input" type="checkbox" id="p-sw1" checked><label class="form-check-label" for="p-sw1">Morning sailing summary</label></div>
+        <div class="form-check form-switch form-switch-lg"><input class="form-check-input" type="checkbox" id="p-sw2"><label class="form-check-label-on" for="p-sw2">SMS on</label><label class="form-check-label-off" for="p-sw2">SMS off</label></div>
+      </div></div>
+      <div class="row"><span class="label">radio</span><div class="sample">
+        <div class="form-check"><input class="form-check-input" type="radio" name="p-vessel" id="p-r1" checked><label class="form-check-label" for="p-r1">De Stroom (18 cars)</label></div>
+        <div class="form-check"><input class="form-check-input" type="radio" name="p-vessel" id="p-r2"><label class="form-check-label" for="p-r2">Waddenlicht (24 cars)</label></div>
+      </div></div>
+      <div class="row"><span class="label">range slider</span><div class="sample" style="max-width:320px"><input class="form-range" type="range" id="p-range" min="0" max="100" value="61" aria-label="Deck occupancy"></div></div>
+      <div class="row"><span class="label">date / time / number</span><div class="sample" style="gap:var(--s-3)">
+        <input class="form-control" type="date" id="p-date" value="2026-07-18" aria-label="Sailing date" style="width:auto">
+        <input class="form-control" type="time" id="p-time" value="09:15" aria-label="Departure time" style="width:auto">
+        <input class="form-control" type="number" id="p-num" value="18" min="1" max="18" aria-label="Maximum vehicles" style="width:96px">
+      </div></div>
+      <div class="row"><span class="label">color input</span><div class="sample"><input class="form-control form-control-color" type="color" id="p-color" value="#0e5c52" aria-label="Sign colour"></div></div>
+      <div class="row"><span class="label">file / dropzone</span><div class="sample" style="display:block;max-width:480px">
+        <div class="dropzone">
+          <div class="dropzone-hint">Drag the crew roster here or click to browse · CSV or XLSX</div>
+          <ul class="dropzone-list"><li class="dropzone-item"><div class="dropzone-item-body"><div class="dropzone-item-name">roster-juli.csv</div><div class="dropzone-item-meta">2 KB · uploaded</div></div></li></ul>
+        </div>
+      </div></div>
+      <div class="row"><span class="label">fieldset</span><div class="sample" style="display:block;max-width:480px">
+        <fieldset class="form-fieldset"><legend>Departure</legend><p style="margin:0;font-size:var(--t-sm)" class="text-secondary">Grouped settings share a fieldset; the legend names the group.</p></fieldset>
+      </div></div>
+    </div>
+  </section>
+
+  <!-- ============ ICONS ============ -->
+  <section id="icons" class="cat">
+    <h2>Icons</h2>
+    <p class="section-note">Tabler Icons 3.56.0 outline set (pinned, <code class="inline">design/icons/</code>) is the icon language: stroke 2, currentColor, never emoji, never an icon font. Full set: <a href="https://tabler.io/icons">tabler.io/icons</a>; add new icons through the <code class="inline">ui-components</code> intake.</p>
+    <div class="specimen">
+      <div class="row"><span class="label">pinned subset</span><div class="sample"><div class="icon-row">
+        <span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M2 20a2.4 2.4 0 0 0 2 1a2.4 2.4 0 0 0 2 -1a2.4 2.4 0 0 1 2 -1a2.4 2.4 0 0 1 2 1a2.4 2.4 0 0 0 2 1a2.4 2.4 0 0 0 2 -1a2.4 2.4 0 0 1 2 -1a2.4 2.4 0 0 1 2 1a2.4 2.4 0 0 0 2 1a2.4 2.4 0 0 0 2 -1"/><path d="M4 18l-1 -5h18l-2 4"/><path d="M5 13v-6h8l4 6"/><path d="M7 7v-4h-1"/></svg>ship</span>
+        <span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M4 7a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2v-12"/><path d="M16 3v4"/><path d="M8 3v4"/><path d="M4 11h16"/></svg>calendar</span>
+        <span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M3 10a7 7 0 1 0 14 0a7 7 0 1 0 -14 0"/><path d="M21 21l-6 -6"/></svg>search</span>
+        <span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M5 7a4 4 0 1 0 8 0a4 4 0 1 0 -8 0"/><path d="M3 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/><path d="M21 21v-2a4 4 0 0 0 -3 -3.85"/></svg>users</span>
+        <span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0"/><path d="M12 7v5l3 3"/></svg>clock</span>
+        <span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M3 8a3 3 0 0 1 3 -3h12a3 3 0 0 1 3 3v8a3 3 0 0 1 -3 3h-12a3 3 0 0 1 -3 -3l0 -8"/><path d="M3 10l18 0"/><path d="M7 15l.01 0"/><path d="M11 15l2 0"/></svg>credit-card</span>
+        <span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M12 9v4"/><path d="M10.363 3.591l-8.106 13.534a1.914 1.914 0 0 0 1.636 2.871h16.214a1.914 1.914 0 0 0 1.636 -2.87l-8.106 -13.536a1.914 1.914 0 0 0 -3.274 0"/><path d="M12 16h.01"/></svg>alert-triangle</span>
+        <span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M9 12l2 2l4 -4"/><path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0"/></svg>circle-check</span>
+      </div></div></div>
+    </div>
+  </section>
+
+  <!-- ============ PROJECT COMPONENTS ============ -->
+  <section id="project" class="cat">
+    <h2>Project components</h2>
+    <p class="section-note">What the house style adds on top of the framework; added to the showcase and to this page through the <code class="inline">ui-components</code> intake. Business statuses carry a word and a dot, never colour alone.</p>
+    <div class="specimen">
+      <div class="row"><span class="label">status pill<br>.status.paid/.pending/.refunded</span><div class="sample"><span class="status paid">Paid</span><span class="status pending">Awaiting payment</span><span class="status refunded">Refunded</span></div></div>
+      <div class="row"><span class="label">note<br>.note</span><div class="sample"><div class="note">Passenger flagged a loose trailer hitch. Check before loading on deck 1. Recorded by pilot R. Hoekstra at check-in.</div></div></div>
+      <div class="row"><span class="label">timeline (project)<br>.timeline</span><div class="sample"><ul class="timeline">
+        <li><p class="when">16 Jun 20:14</p><p class="what">Booking created online; € 41,30 reserved</p></li>
+        <li><p class="when">16 Jun 20:15</p><p class="what">IDEAL payment received: € 41,30</p></li>
+      </ul></div></div>
+      <div class="row"><span class="label">table-card<br>.table-card</span><div class="sample" style="display:block;max-width:560px">
+        <div class="table-card">
+          <table class="table table-vcenter"><tbody><tr><td>STR-2413</td><td>P. Visser</td><td class="num">€ 27,80</td><td><span class="status paid">Paid</span></td></tr></tbody></table>
+          <div class="table-foot"><span>Showing 1–1 of 214</span></div>
+        </div>
+      </div></div>
+      <div class="row"><span class="label">foundations<br>radius / shadow tiers</span><div class="sample"><div class="tiers">
+        <span class="tier">inline 4</span><span class="tier r-control">control 6</span><span class="tier r-card">card 10</span><span class="tier r-overlay">overlay 14</span>
+        <span class="tier sh-card">card</span><span class="tier sh-pop">pop</span><span class="tier sh-modal">modal</span>
+      </div></div></div>
+      <div class="row"><span class="label">spacing rhythm</span><div class="sample"><div class="rhythm" aria-hidden="true">
+        <i style="width:4px;height:8px"></i><i style="width:8px;height:12px"></i><i style="width:12px;height:16px"></i><i style="width:16px;height:24px"></i><i style="width:24px;height:32px"></i><i style="width:32px;height:40px"></i><i style="width:48px;height:48px"></i><i style="width:64px;height:56px"></i>
+      </div></div></div>
+    </div>
+  </section>
+
+  <footer class="pb-foot">
+    <p>Rules of the page: copy components from here, never from the framework's own examples; a token or component added to the product without a specimen here is a <code class="inline">design-review</code> failure. Framework files stay unedited; the override layer (<code class="inline">design/overrides.css</code>) carries every deviation, each one recorded in <code class="inline">DESIGN.md</code>.</p>
+  </footer>
+
+</div>
+</body>
+</html>

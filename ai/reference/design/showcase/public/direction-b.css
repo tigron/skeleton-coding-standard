@@ -1,0 +1,144 @@
+/* direction-b.css — "Harbour"
+ * One family: Bricolage Grotesque, sized hard. Safety-orange ink on
+ * whitewash, black signage blocks. Concept: the language of port signage —
+ * the departure panel is printed oversized, like the board on the quay.
+ * Candidate values; the winner becomes design/tokens.css. */
+
+:root {
+  --chalk: #fbfaf7;
+  --board: #101413;
+  --board-2: #1b211f;
+  --ink: #101413;
+  --ink-soft: #3d4542;
+  --orange: #e0560f;   /* safety orange — large graphics on the board   */
+  --orange-bright: #ff8a4c; /* AA-safe orange for text on the dark board */
+  --orange-ink: #b8440a; /* AA-safe on white — text and button fills    */
+  --orange-dark: #8f3407;
+  --line: #d9d6cd;
+
+  --font: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
+
+  --s-1:4px; --s-2:8px; --s-3:12px; --s-4:16px; --s-5:24px; --s-6:32px; --s-7:48px; --s-8:64px;
+  --r-hard: 2px;
+  --r-block: 8px;
+}
+
+* { box-sizing: border-box; }
+html { color-scheme: light; }
+body {
+  margin: 0;
+  background: var(--chalk);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 17px;
+  line-height: 1.5;
+}
+
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 var(--s-5); }
+
+/* ---- header ---- */
+.site-head {
+  display: flex; align-items: center; gap: var(--s-4);
+  padding: var(--s-4) 0;
+}
+.brand {
+  font-weight: 800; font-size: 22px; letter-spacing: -0.02em;
+  color: var(--ink); text-decoration: none;
+}
+.brand b { color: var(--orange); }
+.site-nav { display: flex; gap: var(--s-4); margin-left: auto; }
+.site-nav a {
+  color: var(--ink-soft); text-decoration: none; font-weight: 600; font-size: 15px;
+}
+.site-nav a:hover { color: var(--ink); }
+a.book {
+  background: var(--orange-ink); color: #fff; text-decoration: none;
+  font-weight: 800; font-size: 15px;
+  padding: 10px 18px; border-radius: var(--r-hard);
+}
+a.book:hover { background: var(--orange-dark); }
+
+/* ---- hero: the oversized departure panel ---- */
+.hero { padding: var(--s-6) 0 var(--s-7); }
+.panel {
+  background: var(--board);
+  color: #fff;
+  border-radius: var(--r-block);
+  padding: var(--s-7) var(--s-6);
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: var(--s-6);
+  align-items: end;
+}
+.panel .kicker { font-size: 15px; font-weight: 600; color: #c9cfcb; margin: 0 0 var(--s-3); }
+.panel h1 {
+  font-size: clamp(44px, 7vw, 84px);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 0.95;
+  margin: 0;
+}
+.panel h1 .to { color: var(--orange); }
+.panel .sub {
+  font-size: 17px; color: #c9cfcb; margin: var(--s-4) 0 0; max-width: 40ch;
+}
+.times { list-style: none; margin: 0; padding: 0; }
+.times li {
+  display: flex; justify-content: space-between; gap: var(--s-4);
+  padding: var(--s-2) 0;
+  border-top: 1px solid var(--board-2);
+  font-variant-numeric: tabular-nums;
+}
+.times li:first-child { border-top: none; }
+.times .t { font-size: 26px; font-weight: 800; letter-spacing: -0.02em; }
+.times .v { font-size: 14px; color: #9aa39e; align-self: center; }
+.times .full { color: var(--orange-bright); font-weight: 700; font-size: 14px; align-self: center; }
+.panel .book-row { margin-top: var(--s-6); display: flex; gap: var(--s-3); align-items: center; }
+a.book.ghost { background: transparent; border: 2px solid #c9cfcb; color: #fff; }
+a.book.ghost:hover { border-color: #fff; background: transparent; color: #fff; }
+.hero-note {
+  margin: var(--s-3) 0 0;
+  font-size: 15px; color: var(--ink-soft);
+}
+.hero-note b { color: var(--orange-dark); }
+
+/* ---- sections ---- */
+.block { padding: var(--s-7) 0; border-top: 1px solid var(--line); }
+h2 {
+  font-size: clamp(28px, 3.5vw, 40px);
+  font-weight: 800; letter-spacing: -0.02em;
+  margin: 0 0 var(--s-5);
+}
+.fare-grid { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: var(--s-3); }
+.fare {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--r-block);
+  padding: var(--s-4);
+}
+.fare .p { font-size: 30px; font-weight: 800; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.fare .l { font-size: 15px; color: var(--ink-soft); margin-top: 2px; }
+.fare.hot { background: var(--board); border-color: var(--board); color: #fff; }
+.fare.hot .l { color: #c9cfcb; }
+
+.known { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: var(--s-5); margin: 0; }
+.known dt { font-weight: 800; font-size: 17px; letter-spacing: -0.01em; }
+.known dd { margin: var(--s-1) 0 0; color: var(--ink-soft); font-size: 16px; }
+
+/* ---- footer ---- */
+.site-foot {
+  background: var(--board);
+  color: #c9cfcb;
+  margin-top: var(--s-7);
+  padding: var(--s-6) 0;
+  font-size: 15px;
+}
+.site-foot .wrap { display: flex; gap: var(--s-7); flex-wrap: wrap; }
+.site-foot strong { color: #fff; display: block; font-weight: 800; margin-bottom: 4px; }
+.site-foot a { color: #fff; }
+
+@media (max-width: 860px) {
+  .panel { grid-template-columns: 1fr; }
+  .fare-grid, .known { grid-template-columns: 1fr 1fr; }
+  .site-nav { display: none; }
+}

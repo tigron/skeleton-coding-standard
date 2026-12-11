@@ -7,6 +7,11 @@ same feature lifecycle described in this section.
 
 A feature is a folder which walks six stages. The folder is its status.
 
+When a feature touches visible UI, the visual design rules in
+[Designing interfaces with AI](design.md) apply on top of the lifecycle:
+build against the project's design reference, never invent values, and run
+the review loop before anything ships.
+
 ## Principles
 
 * A feature is a folder; the stage folder it lives in is its status.
@@ -218,6 +223,13 @@ Every project adopting this standard must provide:
 | Stage rules, gates, naming, transitions | `doc/spec/HOWTO.md` + `feature-lifecycle` skill |
 | Concept phase (offer, pinned wording) | `feature-concept` skill + its template |
 | Wireframes, UX review, PM approval | `interface-design` skill |
+| Visual build discipline (tokens, anti-defaults, context rule sets) | `frontend-design` skill + the project's `design/` reference |
+| Design brief (developer questionnaire) and the house style / direction process | `house-style` skill + `doc/project/design-brief.md` |
+| Rebranding or redesigning an existing tool or page | `rebrand` skill |
+| Component choice and open-source intake | `ui-components` skill |
+| Proof-before-ship design review | `design-review` skill |
+| Brand decisions and their reasons | `DESIGN.md` |
+| Design system map, detector command, breakpoints | `doc/project/design-system.md` |
 | Verification and test handover | `feature-verify` skill |
 | Declaring a release, sweeping the queue | `doc/project/release-procedure.md` |
 | Writing the release note | `doc/release-note/` (template + configuration) |
@@ -228,29 +240,49 @@ Every project adopting this standard must provide:
 
 ### Installing the skills
 
-This standard ships the skills above, ready to copy:
+This standard ships the skills above, ready to copy, grouped by domain:
 
 ```
 ai/skills/
-├── feature-lifecycle/
-├── feature-concept/        (+ templates/TEMPLATE_concept.md)
-├── interface-design/
-├── feature-verify/
-├── release-documentation/
-├── translate/
-└── humanizer/
+├── lifecycle/
+│   ├── feature-lifecycle/
+│   ├── feature-concept/    (+ templates/TEMPLATE_concept.md)
+│   └── feature-verify/
+├── design/
+│   ├── interface-design/
+│   ├── frontend-design/
+│   ├── house-style/        (+ templates/TEMPLATE_design-brief.md)
+│   ├── rebrand/
+│   ├── ui-components/
+│   └── design-review/
+├── content/
+│   ├── release-documentation/
+│   ├── translate/
+│   └── humanizer/
+└── vendor/                 (vendored community guidance, see below)
 ```
 
-Copy them into the adopting project's `.opencode/skills/` directory.
+Copy them into the adopting project's `.opencode/skills/` directory,
+**keeping the group folders** (`.opencode/skills/design/frontend-design/`
+…). The groups organize; they do not rename: a skill's ID stays its folder
+name (`design/frontend-design` → ID `frontend-design`), so skills keep
+referring to each other by ID whatever the layout — and a project may keep
+a flat layout it already has. What a project must not do is have both: a
+skill folder moved into a group and an old flat copy of the same ID side by
+side, where one silently wins by load order.
+Vendored community guidance (distilled anti-default references, attributed
+and license-pinned) lives in `ai/skills/vendor/`; projects that want it copy
+it the same way — it informs, it never overrides the project's `DESIGN.md`.
 
 * **Never overwrite a skill that already exists in the project.** A
   project-specific version of a skill wins: it contains the project's own,
   more specific guidelines. Diff against the standard's version instead, and
   only add what the project version lacks.
 * The skills are generic on purpose: anything project-specific (knowledge
-  base system, languages, tooling, naming conventions) is configured in the
-  project files they reference — `doc/spec/HOWTO.md`,
-  `doc/project/release-procedure.md`, `doc/project/release-note-configuration.md`
+  base system, languages, tooling, naming conventions, detector choice) is
+  configured in the project files they reference — `doc/spec/HOWTO.md`,
+  `doc/project/release-procedure.md`,
+  `doc/project/release-note-configuration.md`, `doc/project/design-system.md`
   and `AGENTS.md`.
 
 Additionally:
@@ -273,7 +305,8 @@ exists is kept and only completed where it is missing.
    `doc/spec/5-released/`, each committed with a `.gitkeep`; the dated
    `5-released/YYYY-MM-DD/` folders are created by the release runs.
 
-2. **Copy the skills** from `ai/skills/` into the project's
+2. **Copy the skills** from `ai/skills/` (groups included, see
+   [Installing the skills](#installing-the-skills)) into the project's
    `.opencode/skills/` — never overwriting a skill that already exists
    (see [Installing the skills](#installing-the-skills)).
 
@@ -308,7 +341,20 @@ exists is kept and only completed where it is missing.
    stages, gates, naming and transitions, matching the `feature-lifecycle`
    skill.
 
-5. **Generate the project documents** in `doc/project/` **from the project
+5. **Set up the design contract**
+   ([Designing interfaces with AI](design.md)). If the project already has
+   a visual design system, check it against the contract — `design/`
+   (tokens, override layer, pinned framework, fonts, showcase), `DESIGN.md`
+   and the project map below — and complete what is missing. If it has
+   none, run the `house-style` skill: collect the design brief
+   (questionnaire), present candidate directions, have **a named human
+   pick** (the agent never chooses the brand), then codify the choice into
+   `design/` and `DESIGN.md`. The standard ships a seedable reference
+   implementation (`ai/reference/`: admin baseline, tokens,
+   override layer, public direction candidates) to start from — starting
+   from it is allowed, shipping it unapproved is not.
+
+6. **Generate the project documents** in `doc/project/` **from the project
    itself**: the agent investigates the codebase and writes facts, never
    boilerplate. Required files and what each must make findable:
 
@@ -317,6 +363,7 @@ exists is kept and only completed where it is missing.
    | `apps-and-routing.md` | the project's apps; how a hostname becomes an app; routes, modules and controllers; actions; auto-routing; what to check when a URL does not do what you expect |
    | `connecting-to-apps.md` | the hostname rule; hostnames that live in the database; where hostnames are configured; exceptions; API base URIs; connecting from a developer machine |
    | `database.md` | table/column naming; magic columns and soft delete; data types; column order; foreign keys; deprecating tables or columns; the object layer; caching pitfalls around raw SQL; SQL style; tenant scoping |
+   | `design-system.md` | the design contract filled in for this project: admin UI framework and its pinned version; override-layer layout; the detector command; screenshot breakpoints and shipped themes; where tokens, fonts and the showcase live; vendored community guidance |
    | `migrations.md` | the migration commands; where files live; what decides whether a migration runs; package migrations; test environments and snapshots; known gotchas |
    | `issue-tracker-access.md` | read-only ticket access for the agent: authentication, endpoints, the fields and journals worth reading, how this repository references tickets |
    | `release-procedure.md` | the runbook for declaring a release — this standard's [Release procedure](#release-procedure) filled in with the project's own mechanisms |
@@ -324,16 +371,18 @@ exists is kept and only completed where it is missing.
    | `spec-pdf-generation.md` | the PDF contract for `spec-pdf.php`: fixed rules, audiences and outputs, image policy, procedure, markdown constraints, engine gotchas, options/CSS/footer contract, verifying the output |
    | `feature-lifecycle-overview.md` | the one-page map for PMs, testers and developers, generated from this section with the project's paths and tooling filled in |
 
-6. **Create `doc/release-note/`** — its `README.md` (how a note is written)
+7. **Create `doc/release-note/`** — its `README.md` (how a note is written)
    and template; the values the procedure reads live in
    `doc/project/release-note-configuration.md`.
 
-7. **Create or update `AGENTS.md`** — the coding conventions, the question
+8. **Create or update `AGENTS.md`** — the coding conventions, the question
    protocol, the hard boundaries, and routing to the lifecycle skills.
 
 After the setup, verify it end to end: render a sample spec to PDF, capture
-one screenshot, and walk one feature folder through `0-concept` → `1-design`
-to prove the gates and helpers work in the new project. The capture test
-needs a throwaway account: `prepare-capture-user.php` **writes to the
+one screenshot, walk one feature folder through `0-concept` → `1-design` to
+prove the gates and helpers work in the new project, and run the
+`design-review` loop once against a showcase page to prove the detector and
+screenshot tooling work. The capture test needs a throwaway account:
+`prepare-capture-user.php` **writes to the
 database**, so it runs only after the developer has explicitly said yes to
 that exact command — and `--remove` afterwards deletes exactly what it made.
