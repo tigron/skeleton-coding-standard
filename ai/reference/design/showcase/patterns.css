@@ -1,0 +1,276 @@
+/* patterns.css — the pattern book: every token and component of the house
+ * style, visible on one page (house-style skill §4). Like the showcase
+ * pages, it is written only against tokens.css custom properties.
+ * Framework fixes (placeholder, ghost/outline hovers, mockup glows) are
+ * mirrored here because the page must stay self-sufficient for the
+ * detector's parsed-page pass. */
+
+/* table-cell figure helper (mirrors overrides.css for self-sufficiency) */
+.table td.num, .table th.num, td.num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+/* page furniture: section index and rules footer */
+.toc {
+  display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-4);
+  padding: var(--s-3) 0 var(--s-5);
+  border-bottom: 1px solid var(--ink-100);
+  margin-bottom: var(--s-6);
+}
+.toc a {
+  color: var(--ink-600); text-decoration: none;
+  font-size: var(--t-sm); font-weight: 600;
+}
+.toc a:hover { color: var(--primary); }
+section.cat { scroll-margin-top: var(--s-5); }
+.pb-foot { border-top: 1px solid var(--ink-200); padding-top: var(--s-4); color: var(--ink-500); font-size: var(--t-sm); max-width: 80ch; }
+.pb-foot code.inline { color: var(--ink-700); }
+
+body {
+  font-family: var(--font-ui);
+  background: var(--paper);
+  color: var(--ink-900);
+  font-size: var(--t-base);
+  line-height: var(--lh-body);
+  margin: 0;
+}
+
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 var(--s-5) var(--s-8); }
+
+/* masthead */
+.masthead {
+  padding: var(--s-7) 0 var(--s-5);
+  border-bottom: 1px solid var(--ink-200);
+  margin-bottom: var(--s-6);
+}
+.masthead h1 {
+  display: flex; align-items: center; gap: var(--s-3);
+  font-size: var(--t-2xl); font-weight: 700; letter-spacing: -0.015em;
+  margin: 0 0 var(--s-2);
+}
+.masthead h1 svg { color: var(--primary); }
+.masthead p { color: var(--ink-500); font-size: var(--t-md); margin: 0; max-width: 60ch; }
+
+/* sections */
+section { margin-bottom: var(--s-7); }
+section > h2 {
+  font-size: var(--t-lg); font-weight: 700; letter-spacing: -0.01em;
+  margin: 0 0 var(--s-1);
+}
+section > .section-note { color: var(--ink-500); font-size: var(--t-sm); margin: 0 0 var(--s-4); max-width: 66ch; }
+
+.specimen {
+  background: var(--surface);
+  border-radius: var(--r-card);
+  box-shadow: var(--sh-card);
+  padding: var(--s-5);
+  margin-bottom: var(--s-3);
+}
+.specimen + .specimen { margin-top: 0; }
+
+/* labeled row: label column left, samples right */
+.row {
+  display: grid;
+  grid-template-columns: 180px minmax(0, 1fr);
+  gap: var(--s-4);
+  align-items: baseline;
+  padding: var(--s-3) 0;
+  border-bottom: 1px solid var(--ink-50);
+}
+.row:last-child { border-bottom: none; }
+.row .label {
+  font-size: var(--t-xs);
+  font-weight: 600;
+  color: var(--ink-500);
+  font-family: var(--font-mono);
+}
+.row .sample { display: flex; flex-wrap: wrap; gap: var(--s-4); align-items: center; }
+.row .sample.stack-col { flex-direction: column; align-items: stretch; gap: var(--s-3); }
+
+/* color swatches */
+.swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: var(--s-3); }
+.swatch { border: var(--border); border-radius: var(--r-card); overflow: hidden; background: var(--surface); }
+.swatch .chip { height: 56px; }
+.swatch .meta { padding: var(--s-2) var(--s-3); font-size: var(--t-xs); }
+.swatch .meta .n { font-family: var(--font-mono); color: var(--ink-700); font-weight: 500; }
+.swatch .meta .v { color: var(--ink-500); }
+
+/* typography specimens */
+.type-page { font-size: var(--t-xl); font-weight: 700; letter-spacing: -0.01em; margin: 0; }
+.type-section { font-size: var(--t-lg); font-weight: 600; margin: 0; }
+.type-body { font-size: var(--t-base); margin: 0; max-width: var(--measure); }
+.type-md { font-size: var(--t-md); margin: 0; max-width: var(--measure); }
+.type-small { font-size: var(--t-sm); color: var(--ink-600); margin: 0; max-width: var(--measure); }
+.type-caption { font-size: var(--t-xs); color: var(--ink-500); margin: 0; }
+.type-mono { font-family: var(--font-mono); font-size: var(--t-sm); margin: 0; font-variant-numeric: tabular-nums; }
+code.inline {
+  font-family: var(--font-mono); font-size: 0.9em;
+  background: var(--ink-50); border: var(--border); border-radius: var(--r-inline);
+  padding: 1px 5px;
+}
+
+/* components reused from the admin showcase (self-contained copies) */
+.status {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: var(--t-xs); font-weight: 600;
+  padding: 2px var(--s-2);
+  border-radius: var(--r-inline);
+  border: 1px solid transparent;
+}
+.status::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.status.paid     { color: var(--success); background: var(--success-soft); border-color: color-mix(in srgb, var(--success) 25%, transparent); }
+.status.pending  { color: var(--warning); background: var(--warning-soft); border-color: color-mix(in srgb, var(--warning) 25%, transparent); }
+.status.refunded { color: var(--ink-600); background: var(--ink-50); border-color: var(--ink-200); }
+
+.note {
+  background: var(--ink-50);
+  border: 1px solid var(--ink-200);
+  border-radius: var(--r-inline);
+  padding: var(--s-3);
+  font-size: var(--t-sm);
+  color: var(--ink-800);
+  max-width: 62ch;
+}
+.avatar {
+  width: 26px; height: 26px; border-radius: var(--r-pill);
+  background: var(--primary-soft); color: var(--primary-ink);
+  display: grid; place-items: center;
+  font-size: var(--t-xs); font-weight: 700;
+}
+.help { font-size: var(--t-xs); color: var(--ink-500); margin-top: 4px; }
+.form-label { font-size: var(--t-sm); font-weight: 600; color: var(--ink-800); margin-bottom: var(--s-1); display: block; }
+
+.mini-table { width: 100%; border-collapse: collapse; font-size: var(--t-sm); }
+.mini-table th {
+  text-align: left; font-size: var(--t-xs); font-weight: 600; color: var(--ink-600);
+  border-bottom: 1px solid var(--ink-200); padding: var(--s-2) var(--s-3);
+}
+.mini-table td { border-bottom: 1px solid var(--ink-50); padding: var(--s-2) var(--s-3); }
+.mini-table td.num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; text-align: right; }
+
+.timeline { list-style: none; margin: 0; padding: 0; max-width: 52ch; }
+.timeline li { position: relative; padding: 0 0 var(--s-4) var(--s-5); border-left: 2px solid var(--ink-100); margin-left: 5px; }
+.timeline li:last-child { padding-bottom: 0; border-left-color: transparent; }
+.timeline li::before { content: ""; position: absolute; left: -5px; top: 4px; width: 8px; height: 8px; border-radius: 50%; background: var(--primary); }
+.timeline .when { font-size: var(--t-xs); color: var(--ink-500); font-family: var(--font-mono); margin: 0; }
+.timeline .what { font-size: var(--t-sm); color: var(--ink-800); margin: 0; }
+
+.empty { text-align: center; padding: var(--s-5); color: var(--ink-600); border: 1px dashed var(--ink-200); border-radius: var(--r-card); }
+.empty h3 { font-size: var(--t-md); color: var(--ink-900); margin: var(--s-2) 0 2px; }
+.empty p { font-size: var(--t-sm); margin: 0 auto var(--s-3); max-width: 44ch; }
+
+.icon-row { display: flex; gap: var(--s-4); flex-wrap: wrap; color: var(--ink-700); }
+.icon-row span { display: inline-flex; flex-direction: column; align-items: center; gap: 6px; font-size: var(--t-xs); color: var(--ink-500); font-family: var(--font-mono); }
+
+/* foundations specimens */
+.rhythm { display: flex; align-items: flex-end; gap: var(--s-3); }
+.rhythm i { background: var(--primary-soft); border: 1px solid color-mix(in srgb, var(--primary) 30%, transparent); border-radius: 2px; display: block; }
+.tiers { display: flex; gap: var(--s-4); flex-wrap: wrap; }
+.tier { width: 120px; height: 64px; background: var(--surface); border-radius: var(--r-inline); display: grid; place-items: center; font-size: var(--t-xs); font-family: var(--font-mono); color: var(--ink-600); }
+.tier.r-control { border-radius: var(--r-control); }
+.tier.r-card { border-radius: var(--r-card); }
+.tier.r-overlay { border-radius: var(--r-overlay); }
+.tier.sh-card { box-shadow: var(--sh-card); }
+.tier.sh-pop { box-shadow: var(--sh-pop); }
+.tier.sh-modal { box-shadow: var(--sh-modal); }
+
+/* framework fixes mirrored (see file header) */
+
+/* Tabler internals that ignore the parent override layer in static scans —
+   mirrored here so the pattern book is verifiably token-clean. */
+:root {
+  --tblr-secondary: var(--ink-500);          /* text-secondary utility      */
+  --tblr-secondary-text: var(--ink-500);
+  --tblr-body-color: var(--ink-900);
+  --tblr-body-bg: var(--paper);
+  --tblr-card-bg: var(--surface);
+  --tblr-card-border-color: var(--ink-100);
+  --tblr-card-cap-color: var(--ink-500);
+  --tblr-card-cap-bg: transparent;
+  --tblr-card-footer-bg: transparent;
+  --tblr-popover-bg: var(--surface);
+  --tblr-popover-color: var(--ink-800);
+  --tblr-popover-header-bg: var(--surface);
+  --tblr-popover-header-color: var(--ink-900);
+  --tblr-modal-content-bg: var(--surface);
+  --tblr-modal-bg: var(--surface);
+  --tblr-modal-content-color: var(--ink-900);
+  --tblr-table-color: var(--ink-900);
+  --tblr-table-border-color: var(--ink-100);
+  --tblr-table-striped-bg: var(--ink-50);
+  --tblr-table-active-bg: var(--ink-50);
+  --tblr-dropdown-bg: var(--surface);
+  --tblr-dropdown-color: var(--ink-800);
+  --tblr-modal-bg: var(--surface);
+  --tblr-modal-content-bg: var(--surface);
+  --tblr-modal-color: var(--ink-900);
+  --tblr-progress-bg: var(--ink-100);
+  --tblr-loader-bg: var(--ink-200);
+  --tblr-loader-bar-color: var(--primary);
+  --tblr-pagination-active-bg: var(--primary);
+  --tblr-pagination-active-border-color: var(--primary);
+  --tblr-pagination-color: var(--ink-700);
+  --tblr-pagination-hover-bg: var(--ink-50);
+  --tblr-nav-link-color: var(--ink-600);
+  --tblr-nav-link-active-color: var(--ink-900);
+  --tblr-accordion-button-color: var(--ink-800);
+  --tblr-accordion-button-bg: var(--surface);
+  --tblr-accordion-color: var(--ink-800);
+  --tblr-accordion-bg: var(--surface);
+  --tblr-dimmer-bg: var(--paper);
+  --tblr-btn-box-shadow: none; /* Tabler's inset button gloss derives from
+                                  the variant colour — a colored glow.
+                                  Component scope too: .btn redefines it. */
+}
+.btn { --tblr-btn-box-shadow: none; box-shadow: none; }
+.btn:focus-visible { box-shadow: var(--focus-ring); }
+/* secondary button hover: own the variable pair like the ghost buttons */
+.btn-secondary {
+  --tblr-btn-color: var(--on-primary);
+  --tblr-btn-bg: var(--ink-600);
+  --tblr-btn-hover-color: var(--on-primary);
+  --tblr-btn-hover-bg: var(--ink-700);
+}
+.btn-group .btn { color: var(--ink-700); }
+.btn-group .btn.active { background: var(--ink-100); color: var(--ink-900); }
+/* h6 in Tabler's reboot lands at 10px — below the legibility floor */
+h6, .h6 { font-size: var(--t-xs); }
+.dropdown-header { font-size: var(--t-xs); color: var(--ink-500); }
+
+.form-control::placeholder { color: var(--ink-500); opacity: 1; }
+.btn-ghost-secondary {
+  --tblr-btn-color: var(--ink-700);
+  --tblr-btn-bg: transparent;
+  --tblr-btn-border-color: transparent;
+  --tblr-btn-hover-color: var(--ink-900);
+  --tblr-btn-hover-bg: var(--ink-50);
+  --tblr-btn-hover-border-color: transparent;
+  color: var(--ink-700);
+}
+.btn-ghost-secondary:hover { color: var(--ink-900); }
+.btn-outline-secondary {
+  --tblr-btn-color: var(--ink-700);
+  --tblr-btn-border-color: var(--ink-200);
+  --tblr-btn-hover-color: var(--ink-900);
+  --tblr-btn-hover-bg: var(--ink-50);
+  --tblr-btn-hover-border-color: var(--ink-300);
+  background: transparent;
+}
+.btn-outline-secondary:hover { color: var(--ink-900); }
+.btn:focus-visible, .form-control:focus-visible, .form-select:focus-visible, .form-check-input:focus-visible {
+  box-shadow: var(--focus-ring);
+  border-color: var(--primary);
+  outline: none;
+}
+.form-check-input:checked { background-color: var(--primary); border-color: var(--primary); box-shadow: none; }
+:root {
+  --tblr-mockup-browser-control-color-1: var(--ink-400);
+  --tblr-mockup-browser-control-color-2: var(--ink-400);
+  --tblr-mockup-browser-control-color-3: var(--ink-400);
+}
+
+@media (max-width: 720px) {
+  .row { grid-template-columns: 1fr; gap: var(--s-2); }
+}

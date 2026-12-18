@@ -1,0 +1,113 @@
+/* tokens.css — the admin baseline of the reference implementation.
+ *
+ * The one source of visual values: colors, type, spacing, radii, shadows.
+ * Application CSS and the Tabler override layer may reference nothing but
+ * these custom properties. A hex code outside this file is a review failure
+ * (frontend-design skill §2). Public pages use their approved direction's
+ * tokens instead; the structure below is the required shape.
+ *
+ * Baseline: "Stroom" — quiet, dense, precise. Identity lives in the type
+ * scale and spacing rhythm, not in color drama. Deep teal carries actions;
+ * neutrals are a deliberate green-grey ramp, not framework greys.
+ *
+ * Theming: every color token carries its light and dark value through
+ * light-dark(); color-scheme follows the OS, and [data-bs-theme] on <html>
+ * pins it ("light" or "dark"). One block, two themes — no duplicated ramps
+ * to drift apart.
+ */
+
+:root {
+  /* ---- type ------------------------------------------------------------ */
+  --font-ui: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", monospace;
+
+  /* real scale, not ad-hoc px */
+  --t-xs: 0.75rem;    /* 12px — metadata, table captions        */
+  --t-sm: 0.8125rem;  /* 13px — secondary text, table cells     */
+  --t-base: 0.875rem; /* 14px — admin body density              */
+  --t-md: 1rem;       /* 16px — form inputs, emphasized body    */
+  --t-lg: 1.25rem;    /* 20px — section headings                */
+  --t-xl: 1.5rem;     /* 24px — page titles                     */
+  --t-2xl: 1.875rem;  /* 30px — rare: welcome moments           */
+
+  --lh-tight: 1.25;
+  --lh-body: 1.55;
+  --ls-caps: 0.06em; /* used sparingly — never as hero eyebrows */
+
+  /* ---- color: neutral ramp (green-grey family, one tint) --------------
+     Theming follows Tabler 1.8's own mechanism: light-dark() + color-scheme.
+     Same names, both values; the ramp flips when the used color scheme
+     flips.                                                                */
+  --ink-900: light-dark(#141816, #eef1ee);
+  --ink-800: light-dark(#232a27, #dde1dd);
+  --ink-700: light-dark(#39423e, #c3c9c4);
+  --ink-600: light-dark(#4f5954, #a7afab);
+  --ink-500: light-dark(#5f6763, #8b948e); /* AA-safe secondary text      */
+  --ink-400: light-dark(#7c847f, #6b756f); /* decorative/placeholder only */
+  --ink-300: light-dark(#a7afab, #4a544e);
+  --ink-200: light-dark(#c9cfc9, #353e39);
+  --ink-100: light-dark(#e1e5e0, #262d29);
+  --ink-50:  light-dark(#eef0ec, #1b201d);
+  --paper:   light-dark(#f7f8f6, #101412); /* app background             */
+  --surface: light-dark(#ffffff, #171c19); /* cards, tables, inputs      */
+
+  /* ---- color: semantic ------------------------------------------------ */
+  --primary:      light-dark(#0e5c52, #4fb8a6); /* deep teal — actions, links, focus */
+  --primary-ink:  light-dark(#0a443d, #7fd0c1); /* pressed/hover                     */
+  --primary-soft: light-dark(#e0eeeb, #123630); /* selected rows, tinted surfaces    */
+  --on-primary:   light-dark(#ffffff, #08201c);
+
+  --success:      light-dark(#17693a, #57b97c);
+  --success-soft: light-dark(#e2efe6, #10281a);
+  --warning:      light-dark(#8a5200, #d9a13d); /* amber-brown, never neon           */
+  --warning-soft: light-dark(#f4ebd9, #2b2010);
+  --danger:       light-dark(#a32d24, #e07a70);
+  --danger-soft:  light-dark(#f6e5e3, #2e1512);
+
+  --focus-ring: 0 0 0 3px color-mix(in srgb, var(--primary) 35%, transparent);
+
+  /* ---- spacing: 4px rhythm -------------------------------------------- */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 24px;
+  --s-6: 32px;
+  --s-7: 48px;
+  --s-8: 64px;
+
+  /* ---- radii: tiered — hierarchy is encoded, not one value ------------ */
+  --r-inline: 4px;   /* badges, kbd, tags                */
+  --r-control: 6px;  /* buttons, inputs, selects         */
+  --r-card: 10px;    /* cards, panels                    */
+  --r-overlay: 14px; /* menus, modals, popovers          */
+  --r-pill: 999px;   /* filters/segmented only           */
+
+  /* ---- shadows: tiered, neutral — never a colored glow ----------------- */
+  --sh-card:  light-dark(0 1px 2px rgb(20 24 22 / 0.05), 0 1px 2px rgb(0 0 0 / 0.4));
+  --sh-pop:   light-dark(0 2px 6px rgb(20 24 22 / 0.10), 0 2px 6px rgb(0 0 0 / 0.5));
+  --sh-modal: light-dark(0 4px 12px rgb(20 24 22 / 0.14), 0 4px 12px rgb(0 0 0 / 0.6));
+
+  /* ---- borders & layout ------------------------------------------------- */
+  --border: 1px solid var(--ink-100);
+  --border-strong: 1px solid var(--ink-200);
+  --sidebar-w: 232px;
+  --topbar-h: 52px;
+  --row-h: 40px;      /* dense data rows — admin density is identity  */
+  --measure: 68ch;    /* max comfortable text width                   */
+
+  color-scheme: light dark; /* OS drives both tokens and Tabler together   */
+}
+
+/* Explicit theme pins (preview switch, embedded contexts): same mechanism
+   as the framework — pin the color-scheme and every light-dark() follows. */
+:root[data-bs-theme="light"] { color-scheme: light; }
+:root[data-bs-theme="dark"]  { color-scheme: dark; }
+
+/* Motion: responds to user action only; there is no entrance animation. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,156 @@
+/* overrides.css — the Tabler override layer.
+ *
+ * Load order is fixed: tabler.min.css → tokens.css → this file.
+ * Framework files are NEVER edited (contract rule); this layer redefines
+ * Tabler's variables on :root and tightens what reads as default.
+ *
+ * What is replaced: stock blue, system font stack, airy marketing density,
+ * uniform radius, gradient widgets. What is kept: layout primitives, form
+ * structure, and the Tabler Icons set. Pinned version: see tabler/VERSION.txt.
+ */
+
+:root {
+  /* identity */
+  --tblr-font-sans-serif: var(--font-ui);
+  --tblr-primary: light-dark(#0e5c52, #4fb8a6); /* deep teal, never the stock blue */
+  --tblr-info: var(--ink-600);        /* Tabler's sky-blue info is a tell */
+  --tblr-success: #17693a;
+  --tblr-warning: #8a5200;
+  --tblr-danger: #a32d24;
+
+  /* surfaces & type */
+  --tblr-body-bg: var(--paper);
+  --tblr-body-color: var(--ink-900);
+  --tblr-body-font-size: var(--t-base);
+  --tblr-body-line-height: var(--lh-body);
+  --tblr-heading-color: var(--ink-900);
+  --tblr-heading-font-weight: 600;
+  --tblr-link-color: var(--primary);
+  --tblr-muted: var(--ink-500);
+
+  /* borders, radii, shadows follow the tiered token system */
+  --tblr-border-color: var(--ink-100);
+  --tblr-border-radius: var(--r-control);
+  --tblr-card-border-radius: var(--r-card);
+  --tblr-btn-border-radius: var(--r-control);
+  --tblr-btn-box-shadow: none;   /* Tabler's inset button gloss is a colored
+                                    glow derived from the variant — off     */
+  --tblr-card-bg: var(--surface);
+  --tblr-card-border-color: var(--ink-100);
+  --tblr-shadow: none;                /* shadows are token-driven, see below */
+
+  /* density: Tabler ships airy marketing spacing; data work is tighter */
+  --tblr-gutter-x: var(--s-4);
+  --tblr-gutter-y: var(--s-3);
+}
+
+/* ---- component-level tightening ---------------------------------------- */
+
+/* Tables: dense rows, quiet rules, tabular numerals for data columns. */
+.table {
+  --tblr-table-bg: var(--surface);
+  --tblr-table-striped-bg: var(--ink-50);
+  --tblr-table-color: var(--ink-900);
+  --tblr-table-border-color: var(--ink-100);
+  font-size: var(--t-sm);
+}
+.table > :not(caption) > * > * {
+  padding: var(--s-2) var(--s-3);      /* default marketing padding is ~3x   */
+}
+.table thead th {
+  font-size: var(--t-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--ink-600);
+  background: var(--surface);
+  border-bottom: 1px solid var(--ink-200);
+}
+.table td.num, .table th.num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+/* Cards: token shadow + hairline, no lift, no gradient headers. */
+.card {
+  box-shadow: var(--sh-card);
+  border: none;
+}
+.card-header, .card-footer {
+  background: none;
+  border-color: var(--ink-100);
+  padding: var(--s-3) var(--s-4);
+}
+
+/* Buttons: solid primary, quiet secondaries, token focus ring; Tabler's
+   inset gloss shadow is a colored glow derived from the variant — the
+   variable is set at component level by the framework, so target .btn. */
+.btn {
+  --tblr-btn-box-shadow: none;
+  box-shadow: none;
+  font-weight: 600;
+  font-size: var(--t-base);
+  padding: var(--s-2) var(--s-4);
+}
+.btn-primary {
+  --tblr-btn-border-color: transparent;
+}
+.btn:focus-visible,
+.form-control:focus-visible,
+.form-select:focus-visible {
+  box-shadow: var(--focus-ring);
+  border-color: var(--primary);
+  outline: none;
+}
+
+/* Ghost buttons: Tabler's hover fills with a grey that collapses the
+   contrast in dark mode — own the hover with tokens. */
+.btn-ghost-secondary { color: var(--ink-700); }
+.btn-ghost-secondary:hover {
+  background: var(--ink-50);
+  color: var(--ink-900);
+}
+
+/* Forms: label clarity, comfortable hit targets. */
+.form-label {
+  font-size: var(--t-sm);
+  font-weight: 600;
+  color: var(--ink-800);
+  margin-bottom: var(--s-1);
+}
+.form-control, .form-select {
+  font-size: var(--t-base);
+  padding: var(--s-2) var(--s-3);
+  min-height: 36px;
+}
+
+/* Badges/avatars: inline tier only, never pill-everything. */
+.badge {
+  border-radius: var(--r-inline);
+  font-size: var(--t-xs);
+  font-weight: 600;
+  padding: 2px var(--s-2);
+}
+
+/* Tabler's reboot renders h6 at 10px — below the legibility floor; the
+   house ramp stops at --t-xs (12px). */
+h6, .h6 { font-size: var(--t-xs); }
+
+/* Checkboxes & switches: the house teal, never Tabler's default success
+   green — its checked glow is a colored halo on dark (a detector tell). */
+.form-check-input:checked {
+  background-color: var(--primary);
+  border-color: var(--primary);
+  box-shadow: none;
+}
+
+/* Placeholders must clear AA contrast too — framework grey does not. */
+::placeholder {
+  color: var(--ink-500);
+  opacity: 1;
+}
+
+/* The stock stat-card grid (4-up big-number cards on every dashboard) is a
+   template tell: if a page needs figures, they live in a table or beside the
+   thing they measure. */
+.row-cards-stat { display: none; }

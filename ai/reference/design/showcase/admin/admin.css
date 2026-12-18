@@ -1,0 +1,319 @@
+/* admin.css — screen styles for the admin showcase.
+ * Built ONLY from tokens.css custom properties (the import-never-invent
+ * rule). Copy these blocks into a project; do not restyle per page. */
+
+/* ---- shell -------------------------------------------------------------- */
+.shell { display: flex; min-height: 100vh; }
+
+.sidebar {
+  width: var(--sidebar-w);
+  flex: 0 0 var(--sidebar-w);
+  background: var(--surface);
+  border-right: var(--border);
+  display: flex;
+  flex-direction: column;
+  padding: var(--s-4) var(--s-3);
+  position: sticky;
+  top: 0;
+  height: 100vh;
+}
+.sidebar .wordmark {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  font-weight: 700;
+  font-size: var(--t-md);
+  color: var(--ink-900);
+  padding: 0 var(--s-2) var(--s-4);
+  text-decoration: none;
+}
+.sidebar .wordmark svg { color: var(--primary); }
+.nav-group { margin-bottom: var(--s-4); }
+.nav-group-label {
+  font-size: var(--t-xs);
+  font-weight: 600;
+  color: var(--ink-500);
+  padding: 0 var(--s-2) var(--s-1);
+}
+.nav-link {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  padding: 6px var(--s-2);
+  border-radius: var(--r-control);
+  color: var(--ink-700);
+  font-size: var(--t-base);
+  font-weight: 500;
+  text-decoration: none;
+  min-height: 32px;
+}
+.nav-link:hover { background: var(--ink-50); color: var(--ink-900); }
+.nav-link[aria-current="page"] {
+  background: var(--primary-soft);
+  color: var(--primary-ink);
+  font-weight: 600;
+}
+.nav-link svg { color: inherit; flex: 0 0 auto; }
+.sidebar-foot {
+  margin-top: auto;
+  border-top: var(--border);
+  padding-top: var(--s-3);
+}
+
+.main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+
+.topbar {
+  height: var(--topbar-h);
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  padding: 0 var(--s-5);
+  background: var(--surface);
+  border-bottom: var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 5;
+}
+.topbar .search {
+  position: relative;
+  width: min(360px, 40%);
+}
+.topbar .search svg {
+  position: absolute; left: var(--s-2); top: 50%;
+  translate: 0 -50%;
+  color: var(--ink-400);
+  pointer-events: none;
+}
+.topbar .search input { padding-left: 30px; }
+.topbar .spacer { flex: 1; }
+.user-chip {
+  display: flex; align-items: center; gap: var(--s-2);
+  font-size: var(--t-sm); color: var(--ink-700);
+  text-decoration: none;
+}
+.avatar {
+  width: 26px; height: 26px;
+  border-radius: var(--r-pill);
+  background: var(--primary-soft);
+  color: var(--primary-ink);
+  display: grid; place-items: center;
+  font-size: var(--t-xs); font-weight: 700;
+}
+
+.content { padding: var(--s-5); max-width: 1180px; width: 100%; }
+
+/* ---- page header -------------------------------------------------------- */
+.page-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--s-4);
+  margin-bottom: var(--s-5);
+}
+.page-head h1 {
+  font-size: var(--t-xl);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  margin: 0 0 2px;
+}
+.page-head .sub { color: var(--ink-500); font-size: var(--t-sm); margin: 0; }
+
+/* ---- data table & filters ------------------------------------------------ */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+  align-items: end;
+  padding: var(--s-3) var(--s-4);
+  background: var(--surface);
+  border-radius: var(--r-card);
+  box-shadow: var(--sh-card);
+  margin-bottom: var(--s-3);
+}
+.filters .field { display: flex; flex-direction: column; gap: 2px; }
+.filters .field label {
+  font-size: var(--t-xs);
+  font-weight: 600;
+  color: var(--ink-600);
+}
+.table-card {
+  background: var(--surface);
+  border-radius: var(--r-card);
+  box-shadow: var(--sh-card);
+  overflow: hidden;
+}
+.table-card .table { margin: 0; }
+.table-card .table a { color: var(--ink-900); text-decoration: none; font-weight: 600; }
+.table-card .table a:hover { color: var(--primary); text-decoration: underline; }
+.table-foot {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: var(--s-2) var(--s-4);
+  border-top: var(--border);
+  font-size: var(--t-sm);
+  color: var(--ink-500);
+}
+.pager { display: flex; gap: var(--s-1); }
+
+/* ---- status pills (meaning never carried by colour alone: each has a word) */
+.status {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: var(--t-xs); font-weight: 600;
+  padding: 2px var(--s-2);
+  border-radius: var(--r-inline);
+  border: 1px solid transparent;
+}
+.status::before {
+  content: ""; width: 6px; height: 6px; border-radius: 50%;
+  background: currentColor;
+}
+.status.paid      { color: var(--success); background: var(--success-soft); border-color: color-mix(in srgb, var(--success) 25%, transparent); }
+.status.pending   { color: var(--warning); background: var(--warning-soft); border-color: color-mix(in srgb, var(--warning) 25%, transparent); }
+.status.refunded  { color: var(--ink-600); background: var(--ink-50); border-color: var(--ink-200); }
+
+/* ---- detail screen ------------------------------------------------------- */
+.grid-2 {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: var(--s-4);
+  align-items: start;
+}
+.stack { display: flex; flex-direction: column; gap: var(--s-4); }
+.card-body-pad { padding: var(--s-4); }
+.kv { display: grid; grid-template-columns: auto 1fr; gap: var(--s-1) var(--s-4); font-size: var(--t-sm); margin: 0; }
+.kv dt { color: var(--ink-500); }
+.kv dd { color: var(--ink-900); margin: 0; font-weight: 500; }
+
+.timeline { list-style: none; margin: 0; padding: 0; }
+.timeline li {
+  position: relative;
+  padding: 0 0 var(--s-4) var(--s-5);
+  border-left: 2px solid var(--ink-100);
+  margin-left: 5px;
+}
+.timeline li:last-child { padding-bottom: 0; border-left-color: transparent; }
+.timeline li::before {
+  content: "";
+  position: absolute; left: -5px; top: 4px;
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--primary);
+}
+.timeline .when { font-size: var(--t-xs); color: var(--ink-500); font-family: var(--font-mono); }
+.timeline .what { font-size: var(--t-sm); color: var(--ink-800); }
+
+.note {
+  background: var(--ink-50);
+  border: 1px solid var(--ink-200);
+  border-radius: var(--r-inline);
+  padding: var(--s-3);
+  font-size: var(--t-sm);
+  color: var(--ink-800);
+}
+
+.danger-zone { border: 1px solid color-mix(in srgb, var(--danger) 45%, transparent); background: var(--surface); }
+.danger-zone h2 { color: var(--ink-900); }
+
+/* ---- forms & settings ----------------------------------------------------- */
+.settings-section { margin-bottom: var(--s-5); }
+.settings-section h2 { font-size: var(--t-lg); font-weight: 600; margin: 0 0 var(--s-1); }
+.settings-section .desc { color: var(--ink-500); font-size: var(--t-sm); margin: 0 0 var(--s-4); }
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s-3) var(--s-4);
+  max-width: 720px;
+}
+.form-grid .full { grid-column: 1 / -1; }
+.help { font-size: var(--t-xs); color: var(--ink-500); margin-top: 4px; }
+
+.switch-row {
+  display: flex; justify-content: space-between; align-items: center;
+  gap: var(--s-4);
+  padding: var(--s-3) 0;
+  border-bottom: var(--border);
+}
+.switch-row:last-child { border-bottom: none; }
+.switch-row .t { font-size: var(--t-base); font-weight: 600; color: var(--ink-900); }
+.switch-row .d { font-size: var(--t-sm); color: var(--ink-500); margin-top: 2px; max-width: 56ch; }
+
+/* ---- auth ------------------------------------------------------------------ */
+.auth {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: minmax(0, 420px) 1fr;
+}
+.auth-form {
+  padding: var(--s-7) var(--s-6);
+  display: flex; flex-direction: column; justify-content: center;
+  background: var(--surface);
+}
+.auth-form .wordmark {
+  display: flex; align-items: center; gap: var(--s-2);
+  font-weight: 700; font-size: var(--t-lg); color: var(--ink-900);
+  margin-bottom: var(--s-6);
+}
+.auth-form .wordmark svg { color: var(--primary); }
+.auth-aside {
+  background: var(--ink-50);
+  border-left: var(--border);
+  padding: var(--s-7);
+  display: flex; flex-direction: column; justify-content: center;
+  gap: var(--s-4);
+}
+.auth-aside .board { font-family: var(--font-mono); font-size: var(--t-sm); }
+.auth-aside .board td { padding: 6px var(--s-4) 6px 0; color: var(--ink-700); }
+.auth-aside .board td:last-child { color: var(--ink-500); }
+@media (max-width: 900px) {
+  .auth { grid-template-columns: 1fr; }
+  .auth-aside { display: none; }
+}
+
+/* ---- empty state (copy that names what belongs here and the action) -------- */
+.empty {
+  text-align: center;
+  padding: var(--s-7) var(--s-5);
+  color: var(--ink-600);
+}
+.empty h2 { font-size: var(--t-md); color: var(--ink-900); margin: var(--s-3) 0 var(--s-1); }
+.empty p { font-size: var(--t-sm); margin: 0 auto var(--s-4); max-width: 44ch; }
+
+/* Placeholder legibility is part of the component contract (AA in both
+   themes); framework grey is not acceptable. Duplicated here from the
+   override layer so per-page stylesheets stay self-sufficient. */
+.form-control::placeholder {
+  color: var(--ink-500);
+  opacity: 1;
+}
+
+/* Neutralise Tabler's browser-mockup colored glows (traffic-light dots):
+   the component is unused here, but its colored box-shadow values are a
+   dark-page tell the detector reads straight from the framework file. */
+:root {
+  --tblr-mockup-browser-control-color-1: var(--ink-400);
+  --tblr-mockup-browser-control-color-2: var(--ink-400);
+  --tblr-mockup-browser-control-color-3: var(--ink-400);
+}
+
+/* Ghost buttons via Tabler's own variables — the stock secondary hover
+   collapses to grey-on-grey in dark. */
+.btn-ghost-secondary {
+  --tblr-btn-color: var(--ink-700);
+  --tblr-btn-bg: transparent;
+  --tblr-btn-border-color: transparent;
+  --tblr-btn-hover-color: var(--ink-900);
+  --tblr-btn-hover-bg: var(--ink-50);
+  --tblr-btn-hover-border-color: transparent;
+  color: var(--ink-700);
+}
+.btn-ghost-secondary:hover { color: var(--ink-900); }
+
+/* Outline secondary through the token ramp — Tabler's stock grey hover pair
+   lands grey-on-grey in dark. */
+.btn-outline-secondary {
+  --tblr-btn-color: var(--ink-700);
+  --tblr-btn-border-color: var(--ink-200);
+  --tblr-btn-hover-color: var(--ink-900);
+  --tblr-btn-hover-bg: var(--ink-50);
+  --tblr-btn-hover-border-color: var(--ink-300);
+  background: transparent;
+}
+.btn-outline-secondary:hover { color: var(--ink-900); }

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign in — Stroom Ops</title>
+<meta name="description" content="Admin reference screen: sign-in with an aside that shows today's departures.">
+<link rel="stylesheet" href="../../tabler/tabler.min.css">
+<link rel="stylesheet" href="../../tokens.css">
+<link rel="stylesheet" href="../../overrides.css">
+<link rel="stylesheet" href="../../fonts.css">
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+<div class="auth">
+
+  <section class="auth-form" aria-labelledby="signin-h">
+    <p class="wordmark">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M2 20a2.4 2.4 0 0 0 2 1a2.4 2.4 0 0 0 2 -1a2.4 2.4 0 0 1 2 -1a2.4 2.4 0 0 1 2 1a2.4 2.4 0 0 0 2 1a2.4 2.4 0 0 0 2 -1a2.4 2.4 0 0 1 2 -1a2.4 2.4 0 0 1 2 1a2.4 2.4 0 0 0 2 1a2.4 2.4 0 0 0 2 -1"/><path d="M4 18l-1 -5h18l-2 4"/><path d="M5 13v-6h8l4 6"/><path d="M7 7v-4h-1"/></svg>
+      Stroom Ops
+    </p>
+    <h1 id="signin-h" style="font-size:var(--t-xl);font-weight:700;margin:0 0 var(--s-1)">Sign in</h1>
+    <p style="color:var(--ink-500);font-size:var(--t-sm);margin:0 0 var(--s-5)">Dispatch and crew accounts only. Passengers manage bookings by email link.</p>
+
+    <form action="#" method="post" style="display:flex;flex-direction:column;gap:var(--s-4);max-width:360px">
+      <div>
+        <label class="form-label" for="email">Work email</label>
+        <input class="form-control" type="email" id="email" name="email" autocomplete="email" placeholder="name@stroom.example" required>
+      </div>
+      <div>
+        <label class="form-label" for="password">Password</label>
+        <input class="form-control" type="password" id="password" name="password" autocomplete="current-password" required>
+        <p class="help">Lost it? <a href="auth.html" style="color:var(--primary)">Request a new password</a> — the link expires after 30 minutes.</p>
+      </div>
+      <div class="form-check">
+        <input class="form-check-input" type="checkbox" id="stay" name="stay" checked>
+        <label class="form-check-label" for="stay" style="font-size:var(--t-sm)">Keep me signed in on this terminal</label>
+      </div>
+      <button class="btn btn-primary" type="submit" style="align-self:flex-start">Sign in</button>
+    </form>
+
+    <p style="margin-top:var(--s-6);font-size:var(--t-xs);color:var(--ink-500)">
+      Need an account? Ask your route manager. Accounts lock after 5 failed attempts.
+    </p>
+  </section>
+
+  <aside class="auth-aside" aria-label="Today's departures">
+    <h2 style="font-size:var(--t-lg);font-weight:600;margin:0">Today, Saturday 18 July</h2>
+    <table class="board">
+      <caption class="visually-hidden">Departures from Zierikzee today</caption>
+      <tbody>
+        <tr><td>07:30</td><td>Zierikzee → Vlieland</td><td>Waddenlicht</td></tr>
+        <tr><td>09:15</td><td>Zierikzee → Vlieland</td><td>De Stroom</td></tr>
+        <tr><td>11:00</td><td>Zierikzee → Vlieland</td><td>Waddenlicht</td></tr>
+        <tr><td>14:00</td><td>Zierikzee → Vlieland</td><td>De Stroom</td></tr>
+        <tr><td>16:45</td><td>Zierikzee → Vlieland</td><td>Waddenlicht</td></tr>
+        <tr><td>18:45</td><td>Zierikzee → Vlieland</td><td>De Stroom</td></tr>
+      </tbody>
+    </table>
+    <p style="font-size:var(--t-sm);color:var(--ink-600);max-width:44ch;margin:0">
+      Wind 4 Bft NW — all sailings on time. The 16:45 crossing is the last one with vehicle space left.
+    </p>
+  </aside>
+
+</div>
+</body>
+</html>

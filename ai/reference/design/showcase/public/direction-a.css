@@ -1,0 +1,153 @@
+/* direction-a.css — "Ledger"
+ * Newsreader (display) + Karla (UI) on cool paper with deep-green ink.
+ * Concept: the timetable IS the identity — the page opens on today's
+ * departure board like the harbour office window. Everything else is
+ * quiet rules and columns. One memorable element: the big board.
+ * These tokens are candidate values; after the human picks, the winner is
+ * codified into design/tokens.css and the others retire. */
+
+:root {
+  --paper: #f2f4f0;
+  --surface: #ffffff;
+  --ink: #1c2b26;
+  --ink-soft: #45564f;
+  --ink-mute: #5d6d66; /* ≥4.5:1 on paper for small text */
+  --line: #d4dad2;
+  --green: #1d4d3f;
+  --green-deep: #14382e;
+  --tide: #b8482b;     /* sparing: only for "sailing full" notices */
+  --tide-soft: #f6e5df;
+
+  --font-display: "Newsreader", Georgia, serif;
+  --font-ui: "Karla", "Helvetica Neue", Arial, sans-serif;
+  --font-num: "IBM Plex Mono", ui-monospace, monospace;
+
+  --s-1:4px; --s-2:8px; --s-3:12px; --s-4:16px; --s-5:24px; --s-6:32px; --s-7:48px; --s-8:64px;
+  --r-plain: 3px;      /* controls stay near-rectangular — ledger feel */
+  --r-card: 6px;
+  --measure: 62ch;
+}
+
+* { box-sizing: border-box; }
+html { color-scheme: light; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-size: 16px;
+  line-height: 1.55;
+  font-weight: 400;
+}
+
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 var(--s-5); }
+
+/* ---- header ---- */
+.site-head {
+  display: flex; align-items: center; gap: var(--s-5);
+  padding: var(--s-4) 0;
+  border-bottom: 1px solid var(--line);
+}
+.brand {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 24px;
+  letter-spacing: -0.01em;
+  color: var(--green-deep);
+  text-decoration: none;
+}
+.brand small {
+  display: block;
+  font-family: var(--font-ui);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--ink-mute);
+}
+.site-nav { display: flex; gap: var(--s-4); margin-left: auto; }
+.site-nav a {
+  color: var(--ink-soft); text-decoration: none; font-size: 15px; font-weight: 600;
+  padding: 4px 2px; border-bottom: 2px solid transparent;
+}
+.site-nav a:hover { color: var(--green-deep); border-bottom-color: var(--green); }
+a.book {
+  background: var(--green); color: #fff; text-decoration: none;
+  font-weight: 700; font-size: 15px;
+  padding: 10px 18px; border-radius: var(--r-plain);
+}
+a.book:hover { background: var(--green-deep); }
+
+/* ---- hero: the board ---- */
+.hero { padding: var(--s-8) 0 var(--s-7); }
+.hero-grid { display: grid; grid-template-columns: minmax(0,1fr) minmax(0, 520px); gap: var(--s-7); align-items: center; }
+.hero h1 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(34px, 4.5vw, 52px);
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+  margin: 0 0 var(--s-4);
+  color: var(--green-deep);
+}
+.hero .lede { font-size: 18px; color: var(--ink-soft); max-width: 46ch; margin: 0 0 var(--s-5); }
+
+.board {
+  background: var(--surface);
+  border: 1px solid var(--ink);
+  border-radius: var(--r-card);
+  overflow: hidden;
+}
+.board-head {
+  display: flex; justify-content: space-between;
+  background: var(--ink);
+  color: #fff;
+  font-family: var(--font-num);
+  font-size: 13px;
+  padding: var(--s-2) var(--s-4);
+}
+.board table { width: 100%; border-collapse: collapse; font-family: var(--font-num); font-size: 15px; }
+.board th {
+  text-align: left; font-weight: 500; font-size: 12px;
+  color: var(--ink-mute);
+  padding: var(--s-2) var(--s-4) 0;
+}
+.board td { padding: 7px var(--s-4); border-top: 1px solid var(--line); }
+.board td.time { font-weight: 500; font-size: 17px; }
+.board .full { color: var(--tide); font-weight: 500; }
+.board-note {
+  padding: var(--s-2) var(--s-4);
+  background: var(--tide-soft);
+  color: #6f2b16;
+  font-size: 14px;
+  border-top: 1px solid var(--line);
+}
+
+/* ---- sections ---- */
+section.block { padding: var(--s-7) 0; border-top: 1px solid var(--line); }
+h2 {
+  font-family: var(--font-display); font-weight: 500;
+  font-size: 30px; letter-spacing: -0.01em;
+  margin: 0 0 var(--s-5); color: var(--green-deep);
+}
+.cols { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: var(--s-5); }
+.fares { font-family: var(--font-num); font-size: 15px; width: 100%; border-collapse: collapse; }
+.fares td { padding: var(--s-2) 0; border-bottom: 1px solid var(--line); color: var(--ink-soft); }
+.fares td:last-child { text-align: right; color: var(--ink); font-weight: 500; }
+.known dt { font-weight: 700; font-size: 15px; margin-top: var(--s-4); color: var(--ink); }
+.known dd { margin: 2px 0 0; color: var(--ink-mute); font-size: 15px; max-width: var(--measure); }
+p.body { color: var(--ink-soft); max-width: var(--measure); }
+
+/* ---- footer ---- */
+.site-foot {
+  border-top: 1px solid var(--ink);
+  padding: var(--s-5) 0 var(--s-7);
+  display: flex; gap: var(--s-6); flex-wrap: wrap;
+  font-size: 14px; color: var(--ink-mute);
+}
+.site-foot strong { color: var(--ink); font-weight: 700; }
+.site-foot a { color: var(--ink-soft); }
+
+@media (max-width: 860px) {
+  .hero-grid, .cols { grid-template-columns: 1fr; }
+  .site-nav { display: none; }
+}
